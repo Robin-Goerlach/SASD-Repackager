@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SasdInstaller.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:SasdInstaller.Tests.BasicTests">
+            <summary>
+            Sehr kleiner Starttest, damit das Testprojekt korrekt referenziert ist.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Tests.BasicTests.VariableResolver_ShouldResolveProductName">
+            <summary>
+            Prüft die einfache Variablenauflösung.
+            </summary>
+        </member>
+    </members>
+</doc>

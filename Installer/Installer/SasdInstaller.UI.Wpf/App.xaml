@@ -1,0 +1,26 @@
+<Application x:Class="SasdInstaller.UI.Wpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SasdInstaller.UI.Wpf.ViewModels.Pages"
+             xmlns:views="clr-namespace:SasdInstaller.UI.Wpf.Views.Pages"
+             xmlns:converters="clr-namespace:SasdInstaller.UI.Wpf.Converters">
+    <Application.Resources>
+        <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+
+        <DataTemplate DataType="{x:Type vm:WelcomePageViewModel}">
+            <views:WelcomePageView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InstallModePageViewModel}">
+            <views:InstallModePageView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ScopePageViewModel}">
+            <views:ScopePageView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PathPageViewModel}">
+            <views:PathPageView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SummaryPageViewModel}">
+            <views:SummaryPageView />
+        </DataTemplate>
+    </Application.Resources>
+</Application>

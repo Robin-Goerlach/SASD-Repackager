@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SasdInstaller.Execution</name>
+    </assembly>
+    <members>
+        <member name="T:SasdInstaller.Execution.Context.SetupContextFactory">
+            <summary>
+            Erzeugt den initialen Laufzeitkontext aus der geladenen Definition.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Execution.Context.SetupContextFactory.CreateDefaultContext(SasdInstaller.Core.Definitions.SetupDefinition)">
+            <inheritdoc />
+        </member>
+        <member name="T:SasdInstaller.Execution.Variables.DefaultVariableResolver">
+            <summary>
+            Ersetzt einfache Platzhalter auf Basis des aktuellen SetupContext.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Execution.Variables.DefaultVariableResolver.ResolveString(System.String,SasdInstaller.Core.Runtime.SetupContext)">
+            <inheritdoc />
+        </member>
+        <member name="M:SasdInstaller.Execution.Variables.DefaultVariableResolver.ResolveToken(System.String,SasdInstaller.Core.Runtime.SetupContext)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

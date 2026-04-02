@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SasdInstaller.Parser</name>
+    </assembly>
+    <members>
+        <member name="T:SasdInstaller.Parser.Ini.IIniReader">
+            <summary>
+            Liest eine einfache INI-Datei.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.IIniReader.ReadAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Liest das Dokument asynchron.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Parser.Ini.IniDocument">
+            <summary>
+            Einfaches INI-Dokument mit Abschnittssammlung.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Parser.Ini.IniDocument.Sections">
+            <summary>Alle gefundenen Sektionen.</summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.IniDocument.GetSection(System.String)">
+            <summary>Liefert eine Sektion oder null.</summary>
+        </member>
+        <member name="T:SasdInstaller.Parser.Ini.IniSection">
+            <summary>
+            Einzelner INI-Abschnitt.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Parser.Ini.IniSection.Name">
+            <summary>Name des Abschnitts.</summary>
+        </member>
+        <member name="P:SasdInstaller.Parser.Ini.IniSection.Values">
+            <summary>Werte des Abschnitts.</summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.IniSection.GetString(System.String,System.String)">
+            <summary>Liest einen Stringwert oder den Default.</summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.IniSection.GetBool(System.String,System.Boolean)">
+            <summary>Liest einen booleschen Wert aus 1/0 oder true/false.</summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.IniSection.GetInt(System.String,System.Int32)">
+            <summary>Liest einen Integerwert oder den Default.</summary>
+        </member>
+        <member name="T:SasdInstaller.Parser.Ini.SimpleIniReader">
+            <summary>
+            Minimaler INI-Reader für die erste Projektstufe.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Ini.SimpleIniReader.ReadAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:SasdInstaller.Parser.Loaders.SetupDefinitionLoader">
+            <summary>
+            Standardimplementierung des Definitions-Laders.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Loaders.SetupDefinitionLoader.#ctor(SasdInstaller.Parser.Ini.IIniReader,SasdInstaller.Parser.Mapping.ISetupDefinitionMapper)">
+            <summary>
+            Erstellt den Loader mit Reader und Mapper.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Loaders.SetupDefinitionLoader.LoadAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:SasdInstaller.Parser.Mapping.ISetupDefinitionMapper">
+            <summary>
+            Wandelt ein neutrales INI-Dokument in die fachliche Setup-Definition um.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Mapping.ISetupDefinitionMapper.Map(SasdInstaller.Parser.Ini.IniDocument)">
+            <summary>Erzeugt die fachliche Definition.</summary>
+        </member>
+        <member name="T:SasdInstaller.Parser.Mapping.SetupDefinitionMapper">
+            <summary>
+            Einfacher Mapper von INI-Sektionen auf das Core-Modell.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Parser.Mapping.SetupDefinitionMapper.Map(SasdInstaller.Parser.Ini.IniDocument)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

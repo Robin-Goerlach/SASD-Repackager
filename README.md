@@ -55,6 +55,10 @@ Open packaging tools are valuable because they make build logic, capture logic, 
 - **UI direction:** modern Windows desktop UI
 - **Packaging direction:** internal project model first, exporter backends second
 
+## Documentation
+
+- [Product Brief](docs/product-brief.md)
+
 ## Status
 
 This repository is currently in the planning and design phase. The initial focus is on product scope, architecture, capture strategy, feature planning, and implementation preparation.
@@ -67,3 +71,7 @@ This repository is currently in the planning and design phase. The initial focus
 - Add review and cleanup features
 - Introduce exporter support
 - Harden with tests and real-world sample installers
+
+## License
+
+License selection is still open. A permissive open-source license such as MIT or Apache-2.0 is currently under consideration.

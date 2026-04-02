@@ -1,0 +1,706 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SasdInstaller.Core</name>
+    </assembly>
+    <members>
+        <member name="T:SasdInstaller.Core.Definitions.BehaviorDefinition">
+            <summary>
+            Beschreibt allgemeines Verhalten des Wizards.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.DefaultInstallMode">
+            <summary>Standardwert für die Installationsart.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.DefaultScope">
+            <summary>Standardwert für den Installationskontext.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.RequireAdminForPerMachine">
+            <summary>Ob für PerMachine Administratorrechte verlangt werden sollen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.AllowVerboseLogging">
+            <summary>Ob ausführliches Logging angeboten werden darf.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.AllowLogToFile">
+            <summary>Ob das Schreiben einer Logdatei angeboten werden darf.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.DefaultLogToFile">
+            <summary>Voreinstellung für Logdatei an/aus.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.DefaultVerboseLogging">
+            <summary>Voreinstellung für ausführliches Logging.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.ShowProgressDetails">
+            <summary>Ob auf einer späteren Progress-Seite Details gezeigt werden sollen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.BehaviorDefinition.AllowCancelDuringInstall">
+            <summary>Ob der Benutzer die Installation abbrechen darf.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.ComponentDefinition">
+            <summary>
+            Beschreibt eine später auswählbare Installationskomponente.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Id">
+            <summary>Technische ID der Komponente.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.DisplayText">
+            <summary>Benutzerfreundliche Bezeichnung.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Visible">
+            <summary>Ob die Komponente in der UI sichtbar ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.SelectedByDefault">
+            <summary>Ob die Komponente standardmäßig gewählt ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Required">
+            <summary>Ob die Komponente zwingend installiert werden muss.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.DatabaseDefinition">
+            <summary>
+            Beschreibt spätere Datenbank-Fähigkeiten und Standardwerte.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.Required">
+            <summary>Ob das Produkt grundsätzlich eine Datenbank braucht.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.SupportedEngines">
+            <summary>Unterstützte Engines.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultEngine">
+            <summary>Voreingestellte Engine.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultHost">
+            <summary>Voreingestellter Hostname.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultPort">
+            <summary>Voreingestellter Port.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultDatabase">
+            <summary>Voreingestellter Datenbankname.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultSchema">
+            <summary>Voreingestelltes Schema.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultAdminUser">
+            <summary>Voreingestellter Admin-Benutzer.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultAppUser">
+            <summary>Voreingestellter App-Benutzer.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowCreateDatabase">
+            <summary>Ob Datenbankerzeugung erlaubt ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowCreateAppUser">
+            <summary>Ob App-Benutzer angelegt werden darf.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowInstallSchema">
+            <summary>Ob Schema-Installation erlaubt ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowInstallViews">
+            <summary>Ob Views installiert werden dürfen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowInstallTriggers">
+            <summary>Ob Trigger installiert werden dürfen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.AllowSeedData">
+            <summary>Ob Seed-Daten installiert werden dürfen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultCreateDatabase">
+            <summary>Standardwert für Datenbankerzeugung.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultCreateAppUser">
+            <summary>Standardwert für App-Benutzererzeugung.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultInstallSchema">
+            <summary>Standardwert für Schema-Installation.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultInstallViews">
+            <summary>Standardwert für View-Installation.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultInstallTriggers">
+            <summary>Standardwert für Trigger-Installation.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.DefaultSeedData">
+            <summary>Standardwert für Seed-Daten.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseDefinition.RequireTestConnection">
+            <summary>Ob vor der Installation zwingend ein Verbindungstest erfolgen soll.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.DatabaseUiDefinition">
+            <summary>
+            Beschreibt, welche Felder auf einer späteren Datenbankseite sichtbar sind.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowEngine">
+            <summary>Engine-Feld anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowHost">
+            <summary>Host-Feld anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowPort">
+            <summary>Port-Feld anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowDatabaseName">
+            <summary>Datenbankname-Feld anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowSchema">
+            <summary>Schema-Feld anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowAdminUser">
+            <summary>Admin-Benutzer anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowAdminPassword">
+            <summary>Admin-Passwort anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowAppUser">
+            <summary>App-Benutzer anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowAppPassword">
+            <summary>App-Passwort anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowCreateDatabase">
+            <summary>Checkbox für Datenbankerzeugung anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowCreateAppUser">
+            <summary>Checkbox für App-Benutzererzeugung anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowInstallSchema">
+            <summary>Checkbox für Schema-Installation anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowInstallViews">
+            <summary>Checkbox für Views anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowInstallTriggers">
+            <summary>Checkbox für Trigger anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.DatabaseUiDefinition.ShowSeedData">
+            <summary>Checkbox für Seed-Daten anzeigen.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.FileDefinition">
+            <summary>
+            Beschreibt den Wurzelpfad für spätere Dateiquellen.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.FileDefinition.SourceRoot">
+            <summary>Wurzelpfad für Quell-Dateien.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.PagesDefinition">
+            <summary>
+            Schaltet bekannte Wizard-Seiten ein oder aus.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowWelcomePage">
+            <summary>Willkommensseite anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowInstallModePage">
+            <summary>Seite zur Installationsart anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowScopePage">
+            <summary>Seite zum Installationskontext anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowPathPage">
+            <summary>Seite zum Installationspfad anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowComponentsPage">
+            <summary>Komponentenseite anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowDatabasePage">
+            <summary>Datenbankseite anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowSummaryPage">
+            <summary>Zusammenfassungsseite anzeigen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PagesDefinition.ShowFinishPage">
+            <summary>Abschlussseite anzeigen.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.PageText">
+            <summary>
+            Enthält Titel und Beschreibung einer Wizard-Seite.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PageText.Title">
+            <summary>Titel der Seite.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PageText.Body">
+            <summary>Beschreibungstext der Seite.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.PathsDefinition">
+            <summary>
+            Enthält Standardpfade für unterschiedliche Installationskontexte.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PathsDefinition.DefaultPerUser">
+            <summary>Standardpfad für per-user Installation.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PathsDefinition.DefaultPerMachine">
+            <summary>Standardpfad für systemweite Installation.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.PathsDefinition.AllowCustomPath">
+            <summary>Ob der Pfad manuell geändert werden darf.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.ProductDefinition">
+            <summary>
+            Produktmetadaten aus der setup.ini.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.Name">
+            <summary>Name des Produkts.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.Version">
+            <summary>Versionsnummer des Produkts.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.Publisher">
+            <summary>Hersteller oder Herausgeber.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.Description">
+            <summary>Kurzbeschreibung des Produkts.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.Website">
+            <summary>Optionale Webadresse.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ProductDefinition.SupportEmail">
+            <summary>Optionale Support-E-Mail.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.RegistryDefinition">
+            <summary>
+            Standard-Registry-Ziele für spätere Erweiterungen.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.RegistryDefinition.AppRoot">
+            <summary>Standard-Root für Benutzerkontext.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.RegistryDefinition.AppRootMachine">
+            <summary>Standard-Root für Maschinenkontext.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.SetupDefinition">
+            <summary>
+            Gesamte, aus der setup.ini geladene Definition.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.SchemaVersion">
+            <summary>Version des Definitionsschemas.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.SetupId">
+            <summary>Technische Kennung des Setups.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Language">
+            <summary>Standardsprache des Setups.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.DefaultLogLevel">
+            <summary>Default-Logstufe.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Product">
+            <summary>Produkt-Metadaten.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Behavior">
+            <summary>Allgemeine Wizard-Regeln.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Pages">
+            <summary>Seitenschalter.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Paths">
+            <summary>Pfaddefinitionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Shortcuts">
+            <summary>Shortcut-Definitionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Components">
+            <summary>Spätere Komponenten.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Database">
+            <summary>Optionale Datenbankdefinition.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.DatabaseUi">
+            <summary>Optionale Sichtbarkeitsdefinition für DB-UI.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Texts">
+            <summary>Seitentexte.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Files">
+            <summary>Dateibezogene Definitionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.SqlScripts">
+            <summary>SQL-Skriptdefinitionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SetupDefinition.Registry">
+            <summary>Registry-Definitionen.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.ShortcutsDefinition">
+            <summary>
+            Voreinstellungen für spätere Verknüpfungen.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ShortcutsDefinition.AllowDesktopShortcut">
+            <summary>Ob ein Desktop-Shortcut angeboten werden darf.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ShortcutsDefinition.DefaultDesktopShortcut">
+            <summary>Ob der Desktop-Shortcut standardmäßig gewählt ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ShortcutsDefinition.AllowStartMenuShortcut">
+            <summary>Ob ein Startmenü-Shortcut angeboten werden darf.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ShortcutsDefinition.DefaultStartMenuShortcut">
+            <summary>Ob der Startmenü-Shortcut standardmäßig gewählt ist.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ShortcutsDefinition.StartMenuFolder">
+            <summary>Zielordner im Startmenü.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.SqlScriptsDefinition">
+            <summary>
+            Referenzen auf optionale SQL-Skripte für spätere Ausbaustufen.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SqlScriptsDefinition.CreateSchema">
+            <summary>Pfad zum Schema-Skript.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SqlScriptsDefinition.CreateViews">
+            <summary>Pfad zum View-Skript.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SqlScriptsDefinition.CreateTriggers">
+            <summary>Pfad zum Trigger-Skript.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.SqlScriptsDefinition.SeedData">
+            <summary>Pfad zu Seed-Daten.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Definitions.TextCatalog">
+            <summary>
+            Verwaltet Seitentexte per Schlüssel.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Add(System.String,SasdInstaller.Core.Definitions.PageText)">
+            <summary>
+            Fügt einen Seitentext hinzu oder ersetzt ihn.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Get(System.String)">
+            <summary>
+            Liefert einen Text oder einen leeren Standardwert.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.DatabaseEngine">
+            <summary>
+            Unterstützte Datenbank-Engines für spätere Ausbaustufen.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.DatabaseEngine.PostgreSql">
+            <summary>PostgreSQL.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.DatabaseEngine.MySql">
+            <summary>MySQL.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.DatabaseEngine.SqlServer">
+            <summary>Microsoft SQL Server.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.InstallMode">
+            <summary>
+            Beschreibt, ob der Assistent mit Standardwerten arbeitet oder dem Benutzer mehr Felder anbietet.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.InstallMode.Standard">
+            <summary>
+            Standardinstallation mit vordefinierten Werten.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.InstallMode.Custom">
+            <summary>
+            Benutzerdefinierte Installation mit mehr Einfluss des Benutzers.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.InstallScope">
+            <summary>
+            Beschreibt, ob die Installation pro Benutzer oder systemweit erfolgen soll.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.InstallScope.PerUser">
+            <summary>
+            Installation nur für den aktuellen Benutzer.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.InstallScope.PerMachine">
+            <summary>
+            Installation für alle Benutzer des Systems.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.LogLevel">
+            <summary>
+            Log-Stufen für interne und spätere Installationsprotokolle.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.LogLevel.Trace">
+            <summary>Sehr ausführliche Ablaufdetails.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.LogLevel.Debug">
+            <summary>Debug-Informationen.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.LogLevel.Info">
+            <summary>Normale Informationen.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.LogLevel.Warning">
+            <summary>Warnungen.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.LogLevel.Error">
+            <summary>Fehler.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.RegistryRootMode">
+            <summary>
+            Root-Hive-Auswahl für spätere Registry-Operationen.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.RegistryRootMode.CurrentUser">
+            <summary>HKEY_CURRENT_USER.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.RegistryRootMode.LocalMachine">
+            <summary>HKEY_LOCAL_MACHINE.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.RegistryRootMode.Auto">
+            <summary>Automatische Auswahl abhängig vom Installationskontext.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Enums.ShortcutLocation">
+            <summary>
+            Zielorte für spätere Verknüpfungen.
+            </summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.ShortcutLocation.Desktop">
+            <summary>Desktop des Benutzers.</summary>
+        </member>
+        <member name="F:SasdInstaller.Core.Enums.ShortcutLocation.StartMenu">
+            <summary>Startmenü.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.ComponentSelection">
+            <summary>
+            Laufzeitauswahl einer Komponente.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ComponentSelection.Id">
+            <summary>Technische ID.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ComponentSelection.Selected">
+            <summary>Ob die Komponente aktuell gewählt ist.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.DatabaseSetupOptions">
+            <summary>
+            Laufzeitoptionen für eine spätere Datenbankkonfiguration.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.Engine">
+            <summary>Gewählte Datenbank-Engine.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.Host">
+            <summary>Hostname.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.Port">
+            <summary>Port.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.DatabaseName">
+            <summary>Datenbankname.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.Schema">
+            <summary>Schema.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.AdminUser">
+            <summary>Admin-Benutzername.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.AdminPassword">
+            <summary>Admin-Passwort.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.AppUser">
+            <summary>Anwendungsbenutzername.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.AppPassword">
+            <summary>Anwendungsbenutzerpasswort.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.CreateDatabase">
+            <summary>Neue Datenbank anlegen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.CreateAppUser">
+            <summary>Neuen App-Benutzer anlegen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.InstallSchema">
+            <summary>Schema installieren.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.InstallViews">
+            <summary>Views installieren.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.InstallTriggers">
+            <summary>Trigger installieren.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.SeedData">
+            <summary>Seed-Daten installieren.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.DatabaseSetupOptions.ConnectionTestSucceeded">
+            <summary>Ob ein Verbindungstest erfolgreich war.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.InstallRuntimeOptions">
+            <summary>
+            Benutzerentscheidungen zur Installation.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.InstallRuntimeOptions.Mode">
+            <summary>Gewählte Installationsart.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.InstallRuntimeOptions.Scope">
+            <summary>Gewählter Installationskontext.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.InstallRuntimeOptions.InstallDirectory">
+            <summary>Aktuelles Installationsverzeichnis.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.LoggingRuntimeOptions">
+            <summary>
+            Laufzeitwerte für Logging.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.LoggingRuntimeOptions.LogToFile">
+            <summary>Ob eine Logdatei geschrieben werden soll.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.LoggingRuntimeOptions.VerboseLogging">
+            <summary>Ob ausführliche Meldungen gezeigt werden sollen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.LoggingRuntimeOptions.LogFilePath">
+            <summary>Pfad der Logdatei.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.ProductRuntimeInfo">
+            <summary>
+            Produktdaten zur Laufzeit.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ProductRuntimeInfo.Name">
+            <summary>Produktname.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ProductRuntimeInfo.Version">
+            <summary>Produktversion.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ProductRuntimeInfo.Publisher">
+            <summary>Hersteller.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.SetupContext">
+            <summary>
+            Zentraler Laufzeitkontext des Wizards.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Product">
+            <summary>Produktwerte zur Laufzeit.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Install">
+            <summary>Installationsoptionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Logging">
+            <summary>Logging-Optionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Shortcuts">
+            <summary>Shortcut-Optionen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Components">
+            <summary>Komponentenauswahl.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Database">
+            <summary>Optionale Datenbankwerte.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Variables">
+            <summary>Freie Laufzeitvariablen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Warnings">
+            <summary>Gesammelte Warnungen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.Errors">
+            <summary>Gesammelte Fehler.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.IsAdmin">
+            <summary>Ob der Prozess erhöht läuft.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.CurrentUserName">
+            <summary>Name des aktuellen Benutzers.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Runtime.ShortcutRuntimeOptions">
+            <summary>
+            Laufzeitwerte für spätere Shortcut-Erzeugung.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ShortcutRuntimeOptions.CreateDesktopShortcut">
+            <summary>Desktop-Shortcut anlegen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ShortcutRuntimeOptions.CreateStartMenuShortcut">
+            <summary>Startmenü-Shortcut anlegen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.ShortcutRuntimeOptions.StartMenuFolder">
+            <summary>Startmenü-Zielordner.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Services.IEnvironmentService">
+            <summary>
+            Kapselt Zugriff auf Umgebungs- und Windows-bezogene Informationen.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.IEnvironmentService.IsCurrentProcessElevated">
+            <summary>Prüft, ob der aktuelle Prozess erhöht läuft.</summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.IEnvironmentService.GetCurrentUserName">
+            <summary>Liefert den aktuellen Benutzernamen.</summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.IEnvironmentService.ExpandEnvironmentVariables(System.String)">
+            <summary>Expandiert Umgebungsvariablen wie %ProgramFiles%.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Services.ISetupContextFactory">
+            <summary>
+            Erzeugt einen initialen Laufzeitkontext aus einer Definition.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.ISetupContextFactory.CreateDefaultContext(SasdInstaller.Core.Definitions.SetupDefinition)">
+            <summary>
+            Erstellt einen neuen Kontext mit Defaultwerten.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Services.ISetupDefinitionLoader">
+            <summary>
+            Lädt eine Setup-Definition aus einer Datei.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.ISetupDefinitionLoader.LoadAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Lädt die Setup-Definition asynchron.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Services.IVariableResolver">
+            <summary>
+            Ersetzt Platzhalter wie {ProductName} anhand des aktuellen Kontextes.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.IVariableResolver.ResolveString(System.String,SasdInstaller.Core.Runtime.SetupContext)">
+            <summary>
+            Ersetzt alle Tokens in einem String.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Services.IVariableResolver.ResolveToken(System.String,SasdInstaller.Core.Runtime.SetupContext)">
+            <summary>
+            Löst ein einzelnes Token auf.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Validation.ValidationMessage">
+            <summary>
+            Ein einzelner Validierungshinweis.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationMessage.Code">
+            <summary>Technischer Fehlercode.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationMessage.Message">
+            <summary>Lesbarer Text für den Benutzer oder Entwickler.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationMessage.Field">
+            <summary>Optionales Feld, auf das sich der Fehler bezieht.</summary>
+        </member>
+        <member name="T:SasdInstaller.Core.Validation.ValidationResult">
+            <summary>
+            Ergebnis einer Validierung.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationResult.Errors">
+            <summary>Fehlermeldungen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationResult.Warnings">
+            <summary>Warnmeldungen.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Validation.ValidationResult.IsValid">
+            <summary>Bequeme Auswertung, ob die Validierung erfolgreich war.</summary>
+        </member>
+    </members>
+</doc>

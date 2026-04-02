@@ -1,0 +1,7 @@
+<UserControl x:Class="SasdInstaller.UI.Wpf.Views.Pages.WelcomePageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Dieses Setup führt Sie durch die Installation." FontSize="16" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

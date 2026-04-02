@@ -1,0 +1,14 @@
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\bin\Debug\net8.0\SasdInstaller.Core.deps.json
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\bin\Debug\net8.0\SasdInstaller.Core.dll
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\bin\Debug\net8.0\SasdInstaller.Core.pdb
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\bin\Debug\net8.0\SasdInstaller.Core.xml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.AssemblyInfoInputs.cache
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.AssemblyInfo.cs
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.csproj.CoreCompileInputs.cache
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.sourcelink.json
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.dll
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\refint\SasdInstaller.Core.dll
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.xml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\SasdInstaller.Core.pdb
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.Core\obj\Debug\net8.0\ref\SasdInstaller.Core.dll

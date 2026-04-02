@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "9UEWI/yEesw=",
+  "success": true,
+  "projectFilePath": "C:\\Data\\Users\\Documents\\Source\\repositories\\SASD\\NT\\SASD-Repackager\\Installer\\Installer\\SasdInstaller.UI.Wpf\\SasdInstaller.UI.Wpf.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\training\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\8.0.0\\microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
+    "C:\\Users\\training\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
