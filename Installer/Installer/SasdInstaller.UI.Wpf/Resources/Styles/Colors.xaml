@@ -1,9 +1,5 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!--
-        Farbkonzept für Version 1.1.
-        Ziel ist eine ruhige Enterprise-Oberfläche mit Navy-/Petrol-Akzenten.
-    -->
     <Color x:Key="Color.Navy">#16324F</Color>
     <Color x:Key="Color.NavyDeep">#10263C</Color>
     <Color x:Key="Color.Petrol">#1F6F78</Color>

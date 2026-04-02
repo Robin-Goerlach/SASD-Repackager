@@ -1,4 +1,5 @@
 using SasdInstaller.Core.Validation;
+using SasdInstaller.UI.Wpf.Localization;
 using SasdInstaller.UI.Wpf.Navigation;
 
 namespace SasdInstaller.UI.Wpf.ViewModels;
@@ -8,18 +9,15 @@ namespace SasdInstaller.UI.Wpf.ViewModels;
 /// </summary>
 public abstract class WizardPageViewModelBase : ViewModelBase, IWizardPageViewModel
 {
-    /// <summary>
-    /// Initialisiert die Basisklasse mit dem gemeinsamen Wizard-Zustand.
-    /// </summary>
-    protected WizardPageViewModelBase(WizardState wizardState)
+    protected WizardPageViewModelBase(WizardState wizardState, ILocalizationService localizationService)
     {
         WizardState = wizardState;
+        LocalizationService = localizationService;
+        LocalizationService.CultureChanged += OnCultureChanged;
     }
 
-    /// <summary>
-    /// Gemeinsamer Wizard-Zustand für alle Seiten.
-    /// </summary>
     protected WizardState WizardState { get; }
+    protected ILocalizationService LocalizationService { get; }
 
     public abstract string Title { get; }
     public abstract string Description { get; }
@@ -32,4 +30,12 @@ public abstract class WizardPageViewModelBase : ViewModelBase, IWizardPageViewMo
     public virtual Task OnEnterAsync() => Task.CompletedTask;
     public virtual Task OnLeaveAsync() => Task.CompletedTask;
     public virtual Task<ValidationResult> ValidateAsync() => Task.FromResult(new ValidationResult());
+
+    /// <summary>
+    /// Wird bei Kulturwechsel aufgerufen, damit abgeleitete Klassen UI-Texte aktualisieren können.
+    /// </summary>
+    protected virtual void OnCultureChanged(object? sender, EventArgs e)
+    {
+        RaisePropertyChanged(nameof(Title), nameof(Description), nameof(StepTitle), nameof(StepCaption), nameof(CanGoNext));
+    }
 }

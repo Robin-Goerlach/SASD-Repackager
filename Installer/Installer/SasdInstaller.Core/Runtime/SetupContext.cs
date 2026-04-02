@@ -27,4 +27,6 @@ public sealed class SetupContext
     public bool IsAdmin { get; set; }
     /// <summary>Name des aktuellen Benutzers.</summary>
     public string CurrentUserName { get; set; } = string.Empty;
+    /// <summary>Bevorzugte UI-Kultur wie de-DE oder en-US.</summary>
+    public string PreferredCulture { get; set; } = "de-DE";
 }

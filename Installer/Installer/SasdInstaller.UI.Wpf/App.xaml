@@ -13,9 +13,8 @@
                 <ResourceDictionary Source="Resources/Styles/Controls.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Layout.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-            <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
             <converters:IconKeyToGeometryConverter x:Key="IconKeyToGeometryConverter" />
+            <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <DataTemplate DataType="{x:Type vm:WelcomePageViewModel}"><views:WelcomePageView /></DataTemplate>
             <DataTemplate DataType="{x:Type vm:InstallModePageViewModel}"><views:InstallModePageView /></DataTemplate>
             <DataTemplate DataType="{x:Type vm:ScopePageViewModel}"><views:ScopePageView /></DataTemplate>

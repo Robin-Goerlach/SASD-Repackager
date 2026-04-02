@@ -3,34 +3,25 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
         <Border Style="{StaticResource CardBorderStyle}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="180" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,22,0">
-                    <DockPanel LastChildFill="False" Margin="0,0,0,12">
-                        <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
-                            <Path Data="{StaticResource Icon.Finish}" Style="{StaticResource SectionIconPathStyle}" />
-                        </Border>
-                        <StackPanel>
-                            <TextBlock Text="{Binding ResultTitle}" Style="{StaticResource SectionTitleTextBlock}" />
-                            <TextBlock Text="{Binding ResultSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
-                        </StackPanel>
-                    </DockPanel>
-                    <TextBlock Text="Als nächster Ausbauschritt sollten nun echte Komponentenbindung, Installationsplan, Logging und die Progress-Ankopplung an die Engine folgen."
-                               Style="{StaticResource PageDescriptionTextBlock}"
-                               Margin="0,12,0,0" />
-                </StackPanel>
-                <Border Grid.Column="1" Background="{StaticResource Brush.PetrolSoft}" BorderBrush="#B8DAD6" BorderThickness="1" CornerRadius="16" Padding="18">
-                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Border Style="{StaticResource SectionIconHostStyle}" Width="64" Height="64" CornerRadius="18">
-                            <Path Data="{StaticResource Icon.Success}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" />
-                        </Border>
-                        <TextBlock Text="Bereit für die nächste Stufe" Style="{StaticResource LabelTextBlock}" Margin="0,14,0,0" HorizontalAlignment="Center" />
+            <StackPanel>
+                <DockPanel LastChildFill="True" Margin="0,0,0,16">
+                    <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0" Background="#EAF8F0" BorderBrush="#C7E8D5">
+                        <Path Data="{StaticResource Icon.Success}" Style="{StaticResource SectionIconPathStyle}" Stroke="{StaticResource Brush.Success}" />
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ResultTitle}" Style="{StaticResource SectionTitleTextBlock}" />
+                        <TextBlock Text="{Binding ResultSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <Border Style="{StaticResource InfoBannerBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding NextStepsTitle}" Style="{StaticResource LabelTextBlock}" />
+                        <TextBlock Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0"><Run Text="• " /><Run Text="{Binding NextStep1}" /></TextBlock>
+                        <TextBlock Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0"><Run Text="• " /><Run Text="{Binding NextStep2}" /></TextBlock>
+                        <TextBlock Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0"><Run Text="• " /><Run Text="{Binding NextStep3}" /></TextBlock>
                     </StackPanel>
                 </Border>
-            </Grid>
+            </StackPanel>
         </Border>
     </StackPanel>
 </UserControl>

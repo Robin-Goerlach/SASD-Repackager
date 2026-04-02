@@ -5,7 +5,7 @@ using SasdInstaller.Core.Services;
 namespace SasdInstaller.Execution.Variables;
 
 /// <summary>
-/// Ersetzt einfache Platzhalter auf Basis des aktuellen SetupContext.
+/// Ersetzt einfache Platzhalter auf Basis des aktuellen <see cref="SetupContext"/>.
 /// </summary>
 public sealed class DefaultVariableResolver : IVariableResolver
 {
@@ -27,6 +27,7 @@ public sealed class DefaultVariableResolver : IVariableResolver
             "ProductVersion" => context.Product.Version,
             "Publisher" => context.Product.Publisher,
             "InstallDir" => context.Install.InstallDirectory,
+            "CultureName" => context.PreferredCulture,
             _ => context.Variables.TryGetValue(token, out var value) ? value : string.Empty
         };
     }

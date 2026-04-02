@@ -1,4 +1,3 @@
-using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using SasdInstaller.Core.Services;
 using SasdInstaller.Execution.Context;
@@ -6,6 +5,7 @@ using SasdInstaller.Execution.Variables;
 using SasdInstaller.Parser.Ini;
 using SasdInstaller.Parser.Loaders;
 using SasdInstaller.Parser.Mapping;
+using SasdInstaller.UI.Wpf.Localization;
 using SasdInstaller.UI.Wpf.Services;
 using SasdInstaller.UI.Wpf.ViewModels;
 
@@ -18,9 +18,7 @@ public partial class App : Application
 {
     private ServiceProvider? _serviceProvider;
 
-    /// <summary>
-    /// Startet die Anwendung und baut die DI-Registrierung auf.
-    /// </summary>
+    /// <inheritdoc />
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -32,19 +30,17 @@ public partial class App : Application
         services.AddSingleton<ISetupDefinitionMapper, SetupDefinitionMapper>();
         services.AddSingleton<ISetupDefinitionLoader, SetupDefinitionLoader>();
 
-        // Execution-Minimaldienste.
+        // Laufzeitdienste.
         services.AddSingleton<ISetupContextFactory, SetupContextFactory>();
         services.AddSingleton<IVariableResolver, DefaultVariableResolver>();
-
-        // Windows-/Umgebungsdienste.
         services.AddSingleton<IEnvironmentService, EnvironmentService>();
+        services.AddSingleton<ILocalizationService, InstallerLocalizationService>();
 
         // UI.
         services.AddSingleton<MainWindowViewModel>();
         services.AddSingleton<MainWindow>();
 
         _serviceProvider = services.BuildServiceProvider();
-
         var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
         mainWindow.DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>();
         mainWindow.Show();

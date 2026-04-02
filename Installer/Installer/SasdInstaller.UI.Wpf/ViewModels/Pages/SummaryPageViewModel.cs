@@ -1,39 +1,46 @@
 using SasdInstaller.Core.Enums;
-using SasdInstaller.Core.Services;
+using SasdInstaller.UI.Wpf.Localization;
 using SasdInstaller.UI.Wpf.Navigation;
 
 namespace SasdInstaller.UI.Wpf.ViewModels.Pages;
 
 /// <summary>
-/// Zusammenfassungsseite vor dem eigentlichen Installationsstart.
+/// Review-Seite vor dem Installationsstart.
 /// </summary>
 public sealed class SummaryPageViewModel : WizardPageViewModelBase
 {
-    private readonly IVariableResolver _variableResolver;
-
-    public SummaryPageViewModel(WizardState wizardState, IVariableResolver variableResolver)
-        : base(wizardState)
+    public SummaryPageViewModel(WizardState wizardState, ILocalizationService localizationService)
+        : base(wizardState, localizationService)
     {
-        _variableResolver = variableResolver;
     }
 
-    public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("SummaryPage").Title, WizardState.Context);
-    public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("SummaryPage").Body, WizardState.Context);
-    public override string StepTitle => "Zusammenfassung";
+    public override string Title => WizardState.GetPageText("SummaryPage").Title;
+    public override string Description => WizardState.GetPageText("SummaryPage").Body;
+    public override string StepTitle => WizardState.Context.PreferredCulture.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Zusammenfassung" : "Summary";
     public override string StepGlyph => "Summary";
-    public override string StepCaption => "Prüfen vor dem Start";
+    public override string StepCaption => WizardState.Context.PreferredCulture.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Prüfen vor dem Start" : "Review before start";
 
+    public string SectionTitle => LocalizationService.GetString("Summary.SectionTitle");
+    public string SectionBody => LocalizationService.GetString("Summary.SectionBody");
     public string ProductName => WizardState.Context.Product.Name;
     public string ProductVersion => WizardState.Context.Product.Version;
-    public string InstallModeText => WizardState.Context.Install.Mode == InstallMode.Standard ? "Standardinstallation" : "Benutzerdefinierte Installation";
-    public string InstallScopeText => WizardState.Context.Install.Scope == InstallScope.PerMachine ? "Für alle Benutzer" : "Nur für aktuellen Benutzer";
+    public string InstallMode => WizardState.Context.Install.Mode == InstallMode.Standard
+        ? LocalizationService.GetString("InstallMode.Standard.Title")
+        : LocalizationService.GetString("InstallMode.Custom.Title");
+    public string InstallScope => WizardState.Context.Install.Scope == InstallScope.PerMachine
+        ? LocalizationService.GetString("Scope.PerMachine.Title")
+        : LocalizationService.GetString("Scope.PerUser.Title");
     public string InstallDirectory => WizardState.Context.Install.InstallDirectory;
-    public string LoggingSummary => WizardState.Context.Logging.LogToFile && WizardState.Context.Logging.VerboseLogging
-        ? "Dateiprotokoll und detaillierte Meldungen aktiviert"
-        : WizardState.Context.Logging.LogToFile
-            ? "Dateiprotokoll aktiviert"
-            : WizardState.Context.Logging.VerboseLogging
-                ? "Detaillierte Meldungen aktiviert"
-                : "Standardprotokollierung";
-    public string ComponentsSummary => "Hauptprogramm, Dokumentation, Startmenü-Eintrag und Desktop-Verknüpfung";
+    public string LogToFile => WizardState.Context.Logging.LogToFile ? LocalizationService.GetString("Common.Yes") : LocalizationService.GetString("Common.No");
+    public string VerboseLogging => WizardState.Context.Logging.VerboseLogging ? LocalizationService.GetString("Common.Yes") : LocalizationService.GetString("Common.No");
+    public string SelectedComponents => string.Join(", ",
+        WizardState.Definition.Components.Values
+            .Where(component => WizardState.Context.Components.TryGetValue(component.Id, out var selection) && selection.Selected)
+            .Select(component => component.DisplayText));
+
+    protected override void OnCultureChanged(object? sender, EventArgs e)
+    {
+        base.OnCultureChanged(sender, e);
+        RaisePropertyChanged(nameof(SectionTitle), nameof(SectionBody), nameof(InstallMode), nameof(InstallScope), nameof(LogToFile), nameof(VerboseLogging), nameof(StepTitle), nameof(StepCaption));
+    }
 }

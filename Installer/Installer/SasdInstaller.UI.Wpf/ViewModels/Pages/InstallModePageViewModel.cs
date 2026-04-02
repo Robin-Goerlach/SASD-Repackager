@@ -1,64 +1,69 @@
 using SasdInstaller.Core.Enums;
-using SasdInstaller.Core.Services;
+using SasdInstaller.UI.Wpf.Localization;
 using SasdInstaller.UI.Wpf.Navigation;
 
 namespace SasdInstaller.UI.Wpf.ViewModels.Pages;
 
 /// <summary>
-/// Seite zur Auswahl des Installationsmodus.
+/// Seite zur Auswahl zwischen Standard- und benutzerdefinierter Installation.
 /// </summary>
 public sealed class InstallModePageViewModel : WizardPageViewModelBase
 {
-    private readonly IVariableResolver _variableResolver;
-
-    public InstallModePageViewModel(WizardState wizardState, IVariableResolver variableResolver)
-        : base(wizardState)
+    public InstallModePageViewModel(WizardState wizardState, ILocalizationService localizationService)
+        : base(wizardState, localizationService)
     {
-        _variableResolver = variableResolver;
     }
 
-    public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("InstallModePage").Title, WizardState.Context);
-    public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("InstallModePage").Body, WizardState.Context);
-    public override string StepTitle => "Installationsart";
+    public override string Title => WizardState.GetPageText("InstallModePage").Title;
+    public override string Description => WizardState.GetPageText("InstallModePage").Body;
+    public override string StepTitle => LocalizationService.CurrentCultureName.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Installationsart" : "Install mode";
     public override string StepGlyph => "InstallMode";
-    public override string StepCaption => "Standard oder benutzerdefiniert";
+    public override string StepCaption => LocalizationService.CurrentCultureName.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Standard oder benutzerdefiniert" : "Standard or custom";
 
-    public InstallMode SelectedMode
+    public bool IsStandardMode
     {
-        get => WizardState.Context.Install.Mode;
+        get => WizardState.Context.Install.Mode == InstallMode.Standard;
         set
         {
-            if (WizardState.Context.Install.Mode == value)
+            if (!value)
                 return;
-            WizardState.Context.Install.Mode = value;
-            RaisePropertyChanged();
-            RaisePropertyChanged(nameof(IsStandardSelected));
-            RaisePropertyChanged(nameof(IsCustomSelected));
+            WizardState.Context.Install.Mode = InstallMode.Standard;
+            RaisePropertyChanged(nameof(IsStandardMode), nameof(IsCustomMode));
         }
     }
 
-    public bool IsStandardSelected { get => SelectedMode == InstallMode.Standard; set { if (value) SelectedMode = InstallMode.Standard; } }
-    public bool IsCustomSelected { get => SelectedMode == InstallMode.Custom; set { if (value) SelectedMode = InstallMode.Custom; } }
+    public bool IsCustomMode
+    {
+        get => WizardState.Context.Install.Mode == InstallMode.Custom;
+        set
+        {
+            if (!value)
+                return;
+            WizardState.Context.Install.Mode = InstallMode.Custom;
+            RaisePropertyChanged(nameof(IsStandardMode), nameof(IsCustomMode));
+        }
+    }
 
     public bool LogToFile
     {
         get => WizardState.Context.Logging.LogToFile;
-        set
-        {
-            if (WizardState.Context.Logging.LogToFile == value) return;
-            WizardState.Context.Logging.LogToFile = value;
-            RaisePropertyChanged();
-        }
+        set { WizardState.Context.Logging.LogToFile = value; RaisePropertyChanged(); }
     }
 
     public bool VerboseLogging
     {
         get => WizardState.Context.Logging.VerboseLogging;
-        set
-        {
-            if (WizardState.Context.Logging.VerboseLogging == value) return;
-            WizardState.Context.Logging.VerboseLogging = value;
-            RaisePropertyChanged();
-        }
+        set { WizardState.Context.Logging.VerboseLogging = value; RaisePropertyChanged(); }
+    }
+
+    public string StandardCardTitle => LocalizationService.GetString("InstallMode.Standard.Title");
+    public string StandardCardBody => LocalizationService.GetString("InstallMode.Standard.Body");
+    public string CustomCardTitle => LocalizationService.GetString("InstallMode.Custom.Title");
+    public string CustomCardBody => LocalizationService.GetString("InstallMode.Custom.Body");
+
+    protected override void OnCultureChanged(object? sender, EventArgs e)
+    {
+        base.OnCultureChanged(sender, e);
+        RaisePropertyChanged(nameof(StandardCardTitle), nameof(StandardCardBody), nameof(CustomCardTitle), nameof(CustomCardBody));
     }
 }

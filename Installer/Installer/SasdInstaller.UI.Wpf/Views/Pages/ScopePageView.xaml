@@ -2,56 +2,34 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <Border Style="{StaticResource CardBorderStyle}">
-            <StackPanel>
-                <DockPanel LastChildFill="False" Margin="0,0,0,12">
-                    <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
-                        <Path Data="{StaticResource Icon.Scope}" Style="{StaticResource SectionIconPathStyle}" />
-                    </Border>
-                    <StackPanel>
-                        <TextBlock Text="Installationskontext" Style="{StaticResource SectionTitleTextBlock}" />
-                        <TextBlock Text="Legen Sie fest, ob die Anwendung nur im Benutzerkontext oder systemweit verfügbar sein soll."
-                                   Style="{StaticResource PageDescriptionTextBlock}"
-                                   Margin="0,6,0,0" />
-                    </StackPanel>
-                </DockPanel>
+        <ToggleButton IsChecked="{Binding IsPerUser}" Style="{StaticResource SelectionCardToggleButton}">
+            <DockPanel LastChildFill="True">
+                <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
+                    <Path Data="{StaticResource Icon.PerUser}" Style="{StaticResource SectionIconPathStyle}" />
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="{Binding PerUserTitle}" Style="{StaticResource SectionTitleTextBlock}" />
+                    <TextBlock Text="{Binding PerUserBody}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </ToggleButton>
 
-                <RadioButton Style="{StaticResource SelectionCardRadioButton}" IsChecked="{Binding IsPerUserSelected}">
-                    <DockPanel LastChildFill="True">
-                        <Border Style="{StaticResource SectionIconHostStyle}" Width="40" Height="40" CornerRadius="12" Margin="0,0,14,0">
-                            <Path Data="{StaticResource Icon.PerUser}" Style="{StaticResource SectionIconPathStyle}" />
-                        </Border>
-                        <StackPanel>
-                            <TextBlock Text="Nur für aktuellen Benutzer" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush.TextPrimary}" />
-                            <TextBlock Text="Geeignet für lokale Setups ohne systemweite Installation und meist ohne erhöhte Rechte."
-                                   Style="{StaticResource PageDescriptionTextBlock}"
-                                   Margin="0,8,0,0" />
-                        </StackPanel>
-                    </DockPanel>
-                </RadioButton>
-
-                <RadioButton Style="{StaticResource SelectionCardRadioButton}" IsChecked="{Binding IsPerMachineSelected}">
-                    <DockPanel LastChildFill="True">
-                        <Border Style="{StaticResource SectionIconHostStyle}" Width="40" Height="40" CornerRadius="12" Margin="0,0,14,0">
-                            <Path Data="{StaticResource Icon.PerMachine}" Style="{StaticResource SectionIconPathStyle}" />
-                        </Border>
-                        <StackPanel>
-                            <TextBlock Text="Für alle Benutzer" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Brush.TextPrimary}" />
-                            <TextBlock Text="Installiert in einem systemweiten Kontext und ist für gemeinsam genutzte Rechner oder verwaltete Umgebungen gedacht."
-                                   Style="{StaticResource PageDescriptionTextBlock}"
-                                   Margin="0,8,0,0" />
-                        </StackPanel>
-                    </DockPanel>
-                </RadioButton>
-            </StackPanel>
-        </Border>
+        <ToggleButton IsChecked="{Binding IsPerMachine}" Style="{StaticResource SelectionCardToggleButton}">
+            <DockPanel LastChildFill="True">
+                <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
+                    <Path Data="{StaticResource Icon.PerMachine}" Style="{StaticResource SectionIconPathStyle}" />
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="{Binding PerMachineTitle}" Style="{StaticResource SectionTitleTextBlock}" />
+                    <TextBlock Text="{Binding PerMachineBody}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </ToggleButton>
 
         <Border Style="{StaticResource InfoBannerBorderStyle}">
-            <StackPanel Orientation="Horizontal">
-                <Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,10,0">
-                    <Path Data="{StaticResource Icon.Info}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" />
-                </Border>
-                <TextBlock Text="{Binding ScopeHintText}" Style="{StaticResource PageDescriptionTextBlock}" />
+            <StackPanel>
+                <TextBlock Text="Empfohlener Zielpfad" Style="{StaticResource LabelTextBlock}" />
+                <TextBlock Text="{Binding RecommendedPathHint}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
             </StackPanel>
         </Border>
     </StackPanel>

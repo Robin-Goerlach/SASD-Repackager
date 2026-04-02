@@ -1,6 +1,7 @@
 <UserControl x:Class="SasdInstaller.UI.Wpf.Views.Pages.ComponentsPageView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:SasdInstaller.UI.Wpf.ViewModels.Components">
     <StackPanel>
         <Border Style="{StaticResource CardBorderStyle}">
             <StackPanel>
@@ -9,58 +10,77 @@
                         <Path Data="{StaticResource Icon.Components}" Style="{StaticResource SectionIconPathStyle}" />
                     </Border>
                     <StackPanel>
-                        <TextBlock Text="Installationsumfang" Style="{StaticResource SectionTitleTextBlock}" />
-                        <TextBlock Text="Die wichtigsten Bestandteile der Installation sind bereits sinnvoll vorbelegt. Nicht alles muss für jede Umgebung ausgeliefert werden."
-                                   Style="{StaticResource PageDescriptionTextBlock}"
-                                   Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding StorageTitle}" Style="{StaticResource SectionTitleTextBlock}" />
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
                     </StackPanel>
                 </DockPanel>
 
-                <Grid Margin="0,4,0,0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <Border Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" CornerRadius="10" Padding="7" Margin="0,0,12,8"><Path Data="{StaticResource Icon.Package}" Style="{StaticResource SectionIconPathStyle}" /></Border>
-                    <CheckBox Grid.Column="1" Content="Hauptprogramm installieren" IsChecked="{Binding InstallMainProgram}" VerticalAlignment="Center" Margin="0,6,0,10" />
-
-                    <Border Grid.Row="1" Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" CornerRadius="10" Padding="7" Margin="0,0,12,8"><Path Data="{StaticResource Icon.Documentation}" Style="{StaticResource SectionIconPathStyle}" /></Border>
-                    <CheckBox Grid.Row="1" Grid.Column="1" Content="Dokumentation bereitstellen" IsChecked="{Binding InstallDocumentation}" VerticalAlignment="Center" Margin="0,6,0,10" />
-
-                    <Border Grid.Row="2" Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" CornerRadius="10" Padding="7" Margin="0,0,12,8"><Path Data="{StaticResource Icon.Samples}" Style="{StaticResource SectionIconPathStyle}" /></Border>
-                    <CheckBox Grid.Row="2" Grid.Column="1" Content="Beispieldateien installieren" IsChecked="{Binding InstallExamples}" VerticalAlignment="Center" Margin="0,6,0,10" />
-
-                    <Border Grid.Row="3" Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" CornerRadius="10" Padding="7" Margin="0,0,12,8"><Path Data="{StaticResource Icon.DesktopShortcut}" Style="{StaticResource SectionIconPathStyle}" /></Border>
-                    <CheckBox Grid.Row="3" Grid.Column="1" Content="Desktop-Verknüpfung anlegen" IsChecked="{Binding CreateDesktopShortcut}" VerticalAlignment="Center" Margin="0,6,0,10" />
-
-                    <Border Grid.Row="4" Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" CornerRadius="10" Padding="7" Margin="0,0,12,0"><Path Data="{StaticResource Icon.StartMenuShortcut}" Style="{StaticResource SectionIconPathStyle}" /></Border>
-                    <CheckBox Grid.Row="4" Grid.Column="1" Content="Startmenü-Eintrag anlegen" IsChecked="{Binding CreateStartMenuShortcut}" VerticalAlignment="Center" Margin="0,6,0,0" />
-                </Grid>
+                <ItemsControl ItemsSource="{Binding Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type components:ComponentGroupViewModel}">
+                            <Border Style="{StaticResource StatusCardStyle}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <DockPanel LastChildFill="True" Margin="0,0,0,10">
+                                        <Border Style="{StaticResource SectionIconHostStyle}" Width="34" Height="34" Padding="7" Margin="0,0,10,0">
+                                            <Path Data="{Binding IconKey, Converter={StaticResource IconKeyToGeometryConverter}}" Style="{StaticResource SectionIconPathStyle}" />
+                                        </Border>
+                                        <TextBlock Text="{Binding GroupName}" Style="{StaticResource SectionTitleTextBlock}" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <ItemsControl ItemsSource="{Binding Items}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type components:ComponentChoiceViewModel}">
+                                                <Border BorderBrush="#E4EBF1" BorderThickness="0,0,0,1" Padding="0,10,0,10">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource ComponentCheckBoxStyle}" VerticalAlignment="Top" Margin="0,2,14,0" />
+                                                        <StackPanel Grid.Column="1">
+                                                            <DockPanel LastChildFill="False">
+                                                                <Border Style="{StaticResource SectionIconHostStyle}" Width="30" Height="30" Padding="6" Margin="0,0,10,0">
+                                                                    <Path Data="{Binding IconKey, Converter={StaticResource IconKeyToGeometryConverter}}" Style="{StaticResource SectionIconPathStyle}" />
+                                                                </Border>
+                                                                <TextBlock Text="{Binding DisplayText}" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" />
+                                                                <TextBlock Text=" (Pflicht)" Margin="8,0,0,0" Foreground="{StaticResource Brush.Petrol}" Visibility="{Binding IsRequired, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                            </DockPanel>
+                                                            <TextBlock Text="{Binding Description}" Style="{StaticResource PageDescriptionTextBlock}" Margin="40,4,0,0" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="2" Text="{Binding SizeLabel}" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" Margin="20,0,0,0" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource InfoBannerBorderStyle}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,12,0">
-                    <Path Data="{StaticResource Icon.Components}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" />
-                </Border>
-                <StackPanel Grid.Column="1">
-                    <TextBlock Text="Komponentenübersicht" Style="{StaticResource LabelTextBlock}" />
-                    <TextBlock Text="{Binding FootprintSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+        <UniformGrid Columns="3">
+            <Border Style="{StaticResource StatusCardStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Ausgewählte Komponenten" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="{Binding SelectedCount}" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
                 </StackPanel>
-            </Grid>
-        </Border>
+            </Border>
+            <Border Style="{StaticResource StatusCardStyle}" Margin="10,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Geschätzte Größe" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="{Binding SelectedSizeInMb, StringFormat={}{0} MB}" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatusCardStyle}" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Optionale Größe" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="{Binding OptionalSizeInMb, StringFormat={}{0} MB}" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding StorageBody}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
     </StackPanel>
 </UserControl>

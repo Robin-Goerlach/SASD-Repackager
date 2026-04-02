@@ -1,11 +1,9 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--
-        Lokaler Vektor-Icon-Satz für den Installer.
-        Die Geometrien sind bewusst reduziert und lizenzfrei innerhalb des Projekts nutzbar,
-        damit keine externe Bibliothek für den ersten hochwertigen UI-Schritt nötig ist.
+        Lokaler Vektor-Icon-Satz im ruhigen Fluent-/Lucide-inspirierten Stil.
+        Damit bleibt das Projekt paketfrei und dennoch konsistent.
     -->
-
     <GeometryGroup x:Key="Icon.App">
         <RectangleGeometry Rect="4,6,16,12" />
         <RectangleGeometry Rect="8,3,8,4" />
@@ -13,129 +11,25 @@
         <RectangleGeometry Rect="11,10,7,1.8" />
         <RectangleGeometry Rect="11,13,5,1.8" />
     </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Welcome">
-        <EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" />
-        <RectangleGeometry Rect="11.2,6,1.6,12" />
-        <RectangleGeometry Rect="6,11.2,12,1.6" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.InstallMode">
-        <RectangleGeometry Rect="4,5,16,14" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="7,8,10,1.8" />
-        <RectangleGeometry Rect="7,11,7,1.8" />
-        <RectangleGeometry Rect="7,14,5,1.8" />
-        <RectangleGeometry Rect="15.5,13.2,4,4" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Scope">
-        <EllipseGeometry Center="9,10" RadiusX="3" RadiusY="3" />
-        <EllipseGeometry Center="15.5,10.5" RadiusX="2.5" RadiusY="2.5" />
-        <RectangleGeometry Rect="5.5,14,7,4" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="13.2,14.5,5.2,3.5" RadiusX="1.7" RadiusY="1.7" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Path">
-        <RectangleGeometry Rect="3.5,8,7,9" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="9,6.2,11.5,11.5" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="11.5,10,6.8,1.7" />
-        <RectangleGeometry Rect="11.5,13.1,4.8,1.7" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Components">
-        <RectangleGeometry Rect="4,4,7.2,7.2" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="12.8,4,7.2,7.2" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="4,12.8,7.2,7.2" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="12.8,12.8,7.2,7.2" RadiusX="1.2" RadiusY="1.2" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Summary">
-        <RectangleGeometry Rect="4.5,4.5,15,15" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="8,9,8,1.8" />
-        <RectangleGeometry Rect="8,12.3,6,1.8" />
-        <RectangleGeometry Rect="8,15.6,9,1.8" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Progress">
-        <RectangleGeometry Rect="4,10,16,4" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="4,10,10,4" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="7,6,1.8,3" />
-        <RectangleGeometry Rect="15.2,6,1.8,3" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Finish">
-        <EllipseGeometry Center="12,12" RadiusX="8.2" RadiusY="8.2" />
-        <RectangleGeometry Rect="8.1,11.1,3.1,1.9" />
-        <RectangleGeometry Rect="10.1,9.4,1.9,5.4" Transform="Rotate(-45,11.05,12.1)" />
-        <RectangleGeometry Rect="11.3,12,6.2,1.9" Transform="Rotate(-45,14.4,12.95)" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Info">
-        <EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" />
-        <RectangleGeometry Rect="11.2,10,1.6,5.5" />
-        <RectangleGeometry Rect="11.2,7,1.6,1.8" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.StandardMode">
-        <RectangleGeometry Rect="4,6,16,12" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="7,9,8,1.8" />
-        <RectangleGeometry Rect="7,12.2,5.5,1.8" />
-        <RectangleGeometry Rect="15.5,8.8,3.2,6" RadiusX="1" RadiusY="1" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.CustomMode">
-        <RectangleGeometry Rect="4,6,16,12" RadiusX="2" RadiusY="2" />
-        <RectangleGeometry Rect="7,9,9,1.8" />
-        <RectangleGeometry Rect="7,12.2,7,1.8" />
-        <EllipseGeometry Center="17.2,15.8" RadiusX="2.8" RadiusY="2.8" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.PerUser">
-        <EllipseGeometry Center="12,9" RadiusX="3.1" RadiusY="3.1" />
-        <RectangleGeometry Rect="7.6,13.4,8.8,5.2" RadiusX="2.4" RadiusY="2.4" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.PerMachine">
-        <RectangleGeometry Rect="4.5,6,15,11" RadiusX="1.7" RadiusY="1.7" />
-        <RectangleGeometry Rect="10.4,17.2,3.2,2.5" />
-        <RectangleGeometry Rect="8.3,19.4,7.4,1.6" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Package">
-        <RectangleGeometry Rect="5,6,14,12" RadiusX="1.6" RadiusY="1.6" />
-        <RectangleGeometry Rect="11.1,6,1.8,12" />
-        <RectangleGeometry Rect="5,10.8,14,1.8" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Documentation">
-        <RectangleGeometry Rect="6,4.5,12,15" RadiusX="1.4" RadiusY="1.4" />
-        <RectangleGeometry Rect="8.5,9,7,1.7" />
-        <RectangleGeometry Rect="8.5,12.1,6,1.7" />
-        <RectangleGeometry Rect="8.5,15.2,4.5,1.7" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Samples">
-        <RectangleGeometry Rect="4.5,6,8.3,11.5" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="11.2,8.5,8.3,11.5" RadiusX="1.2" RadiusY="1.2" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.DesktopShortcut">
-        <RectangleGeometry Rect="4.5,5.5,15,10.5" RadiusX="1.6" RadiusY="1.6" />
-        <RectangleGeometry Rect="10.3,16.2,3.2,2.6" />
-        <RectangleGeometry Rect="8.2,18.5,7.4,1.6" />
-        <RectangleGeometry Rect="16.5,7.2,3.5,3.5" RadiusX="1" RadiusY="1" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.StartMenuShortcut">
-        <RectangleGeometry Rect="5,5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="12.5,5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="5,12.5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" />
-        <RectangleGeometry Rect="12.5,12.5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" />
-    </GeometryGroup>
-
-    <GeometryGroup x:Key="Icon.Success">
-        <EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" />
-        <RectangleGeometry Rect="7.5,11,3.4,1.9" Transform="Rotate(35,9.2,11.9)" />
-        <RectangleGeometry Rect="10.2,10.2,8.2,1.9" Transform="Rotate(-43,14.3,11.15)" />
-    </GeometryGroup>
+    <GeometryGroup x:Key="Icon.Welcome"><EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" /><RectangleGeometry Rect="11.2,6,1.6,12" /><RectangleGeometry Rect="6,11.2,12,1.6" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.InstallMode"><RectangleGeometry Rect="4,5,16,14" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="7,8,10,1.8" /><RectangleGeometry Rect="7,11,7,1.8" /><RectangleGeometry Rect="7,14,5,1.8" /><RectangleGeometry Rect="15.5,13.2,4,4" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Scope"><EllipseGeometry Center="9,10" RadiusX="3" RadiusY="3" /><EllipseGeometry Center="15.5,10.5" RadiusX="2.5" RadiusY="2.5" /><RectangleGeometry Rect="5.5,14,7,4" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="13.2,14.5,5.2,3.5" RadiusX="1.7" RadiusY="1.7" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Path"><RectangleGeometry Rect="3.5,8,7,9" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="9,6.2,11.5,11.5" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="11.5,10,6.8,1.7" /><RectangleGeometry Rect="11.5,13.1,4.8,1.7" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Components"><RectangleGeometry Rect="4,4,7.2,7.2" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="12.8,4,7.2,7.2" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="4,12.8,7.2,7.2" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="12.8,12.8,7.2,7.2" RadiusX="1.2" RadiusY="1.2" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Summary"><RectangleGeometry Rect="4.5,4.5,15,15" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="8,9,8,1.8" /><RectangleGeometry Rect="8,12.3,6,1.8" /><RectangleGeometry Rect="8,15.6,9,1.8" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Progress"><RectangleGeometry Rect="4,10,16,4" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="4,10,10,4" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="7,6,1.8,3" /><RectangleGeometry Rect="15.2,6,1.8,3" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Finish"><EllipseGeometry Center="12,12" RadiusX="8.2" RadiusY="8.2" /><RectangleGeometry Rect="8.1,11.1,3.1,1.9" /><RectangleGeometry Rect="10.1,9.4,1.9,5.4" Transform="Rotate(-45,11.05,12.1)" /><RectangleGeometry Rect="11.3,12,6.2,1.9" Transform="Rotate(-45,14.4,12.95)" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Info"><EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" /><RectangleGeometry Rect="11.2,10,1.6,5.5" /><RectangleGeometry Rect="11.2,7,1.6,1.8" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.StandardMode"><RectangleGeometry Rect="4,6,16,12" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="7,9,8,1.8" /><RectangleGeometry Rect="7,12.2,5.5,1.8" /><RectangleGeometry Rect="15.5,8.8,3.2,6" RadiusX="1" RadiusY="1" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.CustomMode"><RectangleGeometry Rect="4,6,16,12" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="7,9,9,1.8" /><RectangleGeometry Rect="7,12.2,7,1.8" /><EllipseGeometry Center="17.2,15.8" RadiusX="2.8" RadiusY="2.8" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.PerUser"><EllipseGeometry Center="12,9" RadiusX="3.1" RadiusY="3.1" /><RectangleGeometry Rect="7.6,13.4,8.8,5.2" RadiusX="2.4" RadiusY="2.4" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.PerMachine"><RectangleGeometry Rect="4.5,6,15,11" RadiusX="1.7" RadiusY="1.7" /><RectangleGeometry Rect="10.4,17.2,3.2,2.5" /><RectangleGeometry Rect="8.3,19.4,7.4,1.6" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Package"><RectangleGeometry Rect="5,6,14,12" RadiusX="1.6" RadiusY="1.6" /><RectangleGeometry Rect="11.1,6,1.8,12" /><RectangleGeometry Rect="5,10.8,14,1.8" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Documentation"><RectangleGeometry Rect="6,4.5,12,15" RadiusX="1.4" RadiusY="1.4" /><RectangleGeometry Rect="8.5,9,7,1.7" /><RectangleGeometry Rect="8.5,12.1,6,1.7" /><RectangleGeometry Rect="8.5,15.2,4.5,1.7" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Samples"><RectangleGeometry Rect="4.5,6,8.3,11.5" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="11.2,8.5,8.3,11.5" RadiusX="1.2" RadiusY="1.2" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.DesktopShortcut"><RectangleGeometry Rect="4.5,5.5,15,10.5" RadiusX="1.6" RadiusY="1.6" /><RectangleGeometry Rect="10.3,16.2,3.2,2.6" /><RectangleGeometry Rect="8.2,18.5,7.4,1.6" /><RectangleGeometry Rect="16.5,7.2,3.5,3.5" RadiusX="1" RadiusY="1" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.StartMenuShortcut"><RectangleGeometry Rect="5,5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="12.5,5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="5,12.5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" /><RectangleGeometry Rect="12.5,12.5,6.5,6.5" RadiusX="1.2" RadiusY="1.2" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.ShortcutGroup"><RectangleGeometry Rect="4,5,16,12" RadiusX="2" RadiusY="2" /><RectangleGeometry Rect="10.3,16.2,3.2,2.6" /><RectangleGeometry Rect="8.2,18.5,7.4,1.6" /><RectangleGeometry Rect="16.5,7.2,3.5,3.5" RadiusX="1" RadiusY="1" /><RectangleGeometry Rect="6.2,8,5.8,1.6" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Success"><EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" /><RectangleGeometry Rect="7.5,11,3.4,1.9" Transform="Rotate(35,9.2,11.9)" /><RectangleGeometry Rect="10.2,10.2,8.2,1.9" Transform="Rotate(-43,14.3,11.15)" /></GeometryGroup>
+    <GeometryGroup x:Key="Icon.Languages"><EllipseGeometry Center="12,12" RadiusX="8" RadiusY="8" /><RectangleGeometry Rect="5,11.2,14,1.6" /><RectangleGeometry Rect="11.2,5,1.6,14" /></GeometryGroup>
 </ResourceDictionary>
