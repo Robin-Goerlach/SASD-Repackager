@@ -1,30 +1,57 @@
 <UserControl x:Class="SasdInstaller.UI.Wpf.Views.Pages.SummaryPageView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Produkt:" FontWeight="SemiBold" />
-        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ProductName}" />
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Version:" FontWeight="SemiBold" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ProductVersion}" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Installationsart:" FontWeight="SemiBold" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding InstallModeText}" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Kontext:" FontWeight="SemiBold" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding InstallScopeText}" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="Zielverzeichnis:" FontWeight="SemiBold" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding InstallDirectory}" Margin="0,8,0,0" TextWrapping="Wrap" />
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="Logdatei:" FontWeight="SemiBold" Margin="0,8,0,0" />
-        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding LogToFileText}" Margin="0,8,0,0" />
-    </Grid>
+    <StackPanel>
+        <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="Bereit zur Installation" Style="{StaticResource SectionTitleTextBlock}" />
+                <TextBlock Text="Prüfen Sie die ausgewählten Einstellungen. Erst nach diesem Schritt würde die eigentliche Installation beginnen."
+                           Style="{StaticResource PageDescriptionTextBlock}"
+                           Margin="0,10,0,18" />
+
+                <UniformGrid Columns="2" Margin="0,0,0,0">
+                    <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="0,0,10,10">
+                        <StackPanel>
+                            <TextBlock Text="Produkt" Style="{StaticResource LabelTextBlock}" />
+                            <TextBlock Text="{Binding ProductName}" Margin="0,8,0,0" Foreground="{StaticResource Brush.TextPrimary}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding ProductVersion}" Margin="0,4,0,0" Foreground="{StaticResource Brush.TextSecondary}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="10,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Installationsart" Style="{StaticResource LabelTextBlock}" />
+                            <TextBlock Text="{Binding InstallModeText}" Margin="0,8,0,0" Foreground="{StaticResource Brush.TextPrimary}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding InstallScopeText}" Margin="0,4,0,0" Foreground="{StaticResource Brush.TextSecondary}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="0,10,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Zielpfad" Style="{StaticResource LabelTextBlock}" />
+                            <TextBlock Text="{Binding InstallDirectory}" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextPrimary}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="10,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Protokollierung" Style="{StaticResource LabelTextBlock}" />
+                            <TextBlock Text="{Binding LoggingSummary}" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextPrimary}" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource InfoBannerBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource Brush.Petrol}" FontSize="16" Margin="0,0,10,0" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Vorgesehener Installationsumfang" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="{Binding ComponentsSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </StackPanel>
 </UserControl>

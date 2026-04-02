@@ -5,37 +5,40 @@ using SasdInstaller.UI.Wpf.Navigation;
 namespace SasdInstaller.UI.Wpf.ViewModels.Pages;
 
 /// <summary>
-/// ViewModel der Pfadseite.
+/// Seite zur Auswahl des Zielverzeichnisses.
 /// </summary>
 public sealed class PathPageViewModel : WizardPageViewModelBase
 {
     private readonly IVariableResolver _variableResolver;
 
-    /// <summary>
-    /// Erstellt die Seite.
-    /// </summary>
-    public PathPageViewModel(WizardState wizardState, IVariableResolver variableResolver) : base(wizardState)
+    public PathPageViewModel(WizardState wizardState, IVariableResolver variableResolver)
+        : base(wizardState)
     {
         _variableResolver = variableResolver;
     }
 
-    /// <inheritdoc />
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("PathPage").Title, WizardState.Context);
-    /// <inheritdoc />
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("PathPage").Body, WizardState.Context);
+    public override string StepTitle => "Zielpfad";
+    public override string StepGlyph => "\uE838";
+    public override string StepCaption => "Installationsverzeichnis prüfen";
 
-    /// <summary>Aktuelles Installationsverzeichnis.</summary>
     public string InstallDirectory
     {
         get => WizardState.Context.Install.InstallDirectory;
         set
         {
+            if (WizardState.Context.Install.InstallDirectory == value) return;
             WizardState.Context.Install.InstallDirectory = value;
             RaisePropertyChanged();
+            RaisePropertyChanged(nameof(DirectoryHintText));
         }
     }
 
-    /// <inheritdoc />
+    public string DirectoryHintText => string.IsNullOrWhiteSpace(InstallDirectory)
+        ? "Bitte geben Sie ein gültiges Zielverzeichnis an."
+        : $"Vorgesehenes Ziel: {InstallDirectory}";
+
     public override Task<ValidationResult> ValidateAsync()
     {
         var result = new ValidationResult();

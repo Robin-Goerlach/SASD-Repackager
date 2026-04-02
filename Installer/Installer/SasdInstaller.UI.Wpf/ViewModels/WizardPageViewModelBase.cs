@@ -4,37 +4,32 @@ using SasdInstaller.UI.Wpf.Navigation;
 namespace SasdInstaller.UI.Wpf.ViewModels;
 
 /// <summary>
-/// Basisklasse für Wizard-Seiten.
+/// Gemeinsame Basisklasse für alle Wizard-Seiten.
 /// </summary>
 public abstract class WizardPageViewModelBase : ViewModelBase, IWizardPageViewModel
 {
     /// <summary>
-    /// Zugriff auf Definition und Context.
-    /// </summary>
-    protected WizardState WizardState { get; }
-
-    /// <summary>
-    /// Erstellt die Seite mit gemeinsamem WizardState.
+    /// Initialisiert die Basisklasse mit dem gemeinsamen Wizard-Zustand.
     /// </summary>
     protected WizardPageViewModelBase(WizardState wizardState)
     {
         WizardState = wizardState;
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Gemeinsamer Wizard-Zustand für alle Seiten.
+    /// </summary>
+    protected WizardState WizardState { get; }
+
     public abstract string Title { get; }
-    /// <inheritdoc />
     public abstract string Description { get; }
-    /// <inheritdoc />
+    public abstract string StepTitle { get; }
+    public abstract string StepGlyph { get; }
+    public virtual string StepCaption => string.Empty;
     public virtual bool CanGoNext => true;
-    /// <inheritdoc />
     public virtual bool CanGoBack => true;
-    /// <inheritdoc />
     public virtual bool CanCancel => true;
-    /// <inheritdoc />
     public virtual Task OnEnterAsync() => Task.CompletedTask;
-    /// <inheritdoc />
     public virtual Task OnLeaveAsync() => Task.CompletedTask;
-    /// <inheritdoc />
     public virtual Task<ValidationResult> ValidateAsync() => Task.FromResult(new ValidationResult());
 }

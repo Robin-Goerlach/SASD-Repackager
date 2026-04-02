@@ -1,0 +1,33 @@
+<UserControl x:Class="SasdInstaller.UI.Wpf.Views.Pages.ComponentsPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="Installationsumfang" Style="{StaticResource SectionTitleTextBlock}" />
+                <TextBlock Text="Die wichtigsten Bestandteile der Installation sind bereits sinnvoll vorbelegt. Nicht alles muss für jede Umgebung ausgeliefert werden."
+                           Style="{StaticResource PageDescriptionTextBlock}"
+                           Margin="0,10,0,16" />
+                <CheckBox Content="Hauptprogramm installieren" IsChecked="{Binding InstallMainProgram}" />
+                <CheckBox Content="Dokumentation bereitstellen" IsChecked="{Binding InstallDocumentation}" />
+                <CheckBox Content="Beispieldateien installieren" IsChecked="{Binding InstallExamples}" />
+                <CheckBox Content="Desktop-Verknüpfung anlegen" IsChecked="{Binding CreateDesktopShortcut}" />
+                <CheckBox Content="Startmenü-Eintrag anlegen" IsChecked="{Binding CreateStartMenuShortcut}" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource InfoBannerBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource Brush.Petrol}" Margin="0,0,12,0" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Komponentenübersicht" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="{Binding FootprintSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

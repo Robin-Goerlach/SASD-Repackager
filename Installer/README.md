@@ -1,19 +1,41 @@
-# SASD Installer – rebuilt minimal solution
+# SASD Installer - Modernisierte Version 1.1
+Installer mit einem ruhigeren, moderneren WPF-UI im Enterprise-Stil.
+
+![SASD Repackager UI Preview](./docs/images/sasd-repackager-ui-preview.png)
 
 ## Startprojekt
-Das **Startprojekt innerhalb der Solution ist `SasdInstaller.UI.Wpf`**.
 
-## Wichtige technische Regeln
-- `SasdInstaller.UI.Wpf` targetet `net8.0-windows`
-- `SasdInstaller.Core`, `SasdInstaller.Parser`, `SasdInstaller.Execution`, `SasdInstaller.Tests` targeten `net8.0`
-- Projektquellen liegen unter `Installer/`
-- Tests liegen unter `tests/`
+Das Startprojekt innerhalb der Solution ist:
 
-## Vor dem Build in Visual Studio
-1. Solution öffnen
-2. NuGet-Pakete wiederherstellen
-3. `SasdInstaller.UI.Wpf` als Startprojekt setzen
-4. `Rebuild Solution`
+- `Installer/SasdInstaller.UI.Wpf`
 
-## Hinweis
-Diese Umgebung kann WPF hier nicht kompilieren, weil kein `dotnet` installiert ist. Die Struktur und Projektdateien wurden aber auf die von dir gemeldeten Fehler hin gezielt korrigiert.
+## Ziel der Version 1.1
+
+- moderneres Window-Layout mit Sidebar
+- sichtbare Schrittführung
+- ruhige Farbwelt in Navy/Petrol
+- bessere Kartenlayouts pro Seite
+- WPF-Stilkonzept mit zentralen ResourceDictionaries
+- weiterhin bewusst **ohne echte Installations-Engine**
+
+## Projekte
+
+- `Installer/SasdInstaller.Core`
+- `Installer/SasdInstaller.Parser`
+- `Installer/SasdInstaller.Execution`
+- `Installer/SasdInstaller.UI.Wpf`
+- `tests/SasdInstaller.Tests`
+
+## Neue UI-Dateien
+
+- `Installer/SasdInstaller.UI.Wpf/Resources/Styles/Colors.xaml`
+- `Installer/SasdInstaller.UI.Wpf/Resources/Styles/Typography.xaml`
+- `Installer/SasdInstaller.UI.Wpf/Resources/Styles/Controls.xaml`
+- `Installer/SasdInstaller.UI.Wpf/Resources/Styles/Layout.xaml`
+- `Installer/SasdInstaller.UI.Wpf/UI_UX_Concept.md`
+
+## Hinweise
+
+- `SasdInstaller.UI.Wpf` bleibt das einzige Projekt mit `net8.0-windows`.
+- `Core`, `Parser`, `Execution` und `Tests` bleiben bewusst auf `net8.0`.
+- Die Oberfläche ist auf ruhige Führung und klare Review-Schritte ausgelegt.

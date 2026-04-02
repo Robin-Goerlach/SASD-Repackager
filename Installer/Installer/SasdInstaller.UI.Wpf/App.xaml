@@ -5,22 +5,23 @@
              xmlns:views="clr-namespace:SasdInstaller.UI.Wpf.Views.Pages"
              xmlns:converters="clr-namespace:SasdInstaller.UI.Wpf.Converters">
     <Application.Resources>
-        <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Typography.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Controls.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Layout.xaml" />
+            </ResourceDictionary.MergedDictionaries>
 
-        <DataTemplate DataType="{x:Type vm:WelcomePageViewModel}">
-            <views:WelcomePageView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:InstallModePageViewModel}">
-            <views:InstallModePageView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:ScopePageViewModel}">
-            <views:ScopePageView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:PathPageViewModel}">
-            <views:PathPageView />
-        </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:SummaryPageViewModel}">
-            <views:SummaryPageView />
-        </DataTemplate>
+            <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+            <DataTemplate DataType="{x:Type vm:WelcomePageViewModel}"><views:WelcomePageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:InstallModePageViewModel}"><views:InstallModePageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ScopePageViewModel}"><views:ScopePageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PathPageViewModel}"><views:PathPageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ComponentsPageViewModel}"><views:ComponentsPageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SummaryPageViewModel}"><views:SummaryPageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ProgressPageViewModel}"><views:ProgressPageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:FinishPageViewModel}"><views:FinishPageView /></DataTemplate>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

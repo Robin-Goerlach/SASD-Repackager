@@ -1,0 +1,52 @@
+<UserControl x:Class="SasdInstaller.UI.Wpf.Views.Pages.ProgressPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Aktueller Installationsstatus" Style="{StaticResource SectionTitleTextBlock}" />
+                        <TextBlock Text="{Binding CurrentPhase}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding ProgressPercentText}" Style="{StaticResource MetricValueTextBlock}" />
+                </Grid>
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+                <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Detailinformation" Style="{StaticResource LabelTextBlock}" />
+                        <TextBlock Text="{Binding DetailText}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <UniformGrid Columns="3">
+            <Border Style="{StaticResource StatusCardStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Plan" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="Geordnet" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
+                    <TextBlock Text="Schrittfolge und Status bleiben getrennt nachvollziehbar." Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatusCardStyle}" Margin="10,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Rückmeldung" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="Ruhig" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
+                    <TextBlock Text="Keine laute Log-Wand, sondern klare Haupt- und Detailinformation." Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatusCardStyle}" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Ausbaupfad" Style="{StaticResource LabelTextBlock}" />
+                    <TextBlock Text="Bereit" Style="{StaticResource MetricValueTextBlock}" Margin="0,8,0,0" />
+                    <TextBlock Text="Diese Seite kann in der nächsten Stufe direkt an die echte Engine gekoppelt werden." Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </StackPanel>
+</UserControl>
