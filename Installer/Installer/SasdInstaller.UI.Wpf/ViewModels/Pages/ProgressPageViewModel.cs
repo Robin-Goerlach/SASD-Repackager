@@ -19,7 +19,7 @@ public sealed class ProgressPageViewModel : WizardPageViewModelBase
     public override string Title => "Installation wird vorbereitet";
     public override string Description => "Diese Seite zeigt bereits die gewünschte ruhige Progress-Oberfläche. In der nächsten technischen Ausbaustufe wird sie an die echte Installations-Engine gekoppelt.";
     public override string StepTitle => "Installation";
-    public override string StepGlyph => "\uE895";
+    public override string StepGlyph => "Progress";
     public override string StepCaption => "Fortschritt und Rückmeldung";
     public override bool CanGoBack => false;
     public override bool CanGoNext => IsFinished;

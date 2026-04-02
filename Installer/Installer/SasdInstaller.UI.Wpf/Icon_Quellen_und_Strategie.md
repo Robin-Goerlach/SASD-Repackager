@@ -31,3 +31,10 @@ Das ist für einen ersten professionellen Ausbau sinnvoll, weil:
 
 Für die nächste Ausbaustufe ist **Fluent UI System Icons** der passendste Kandidat.
 Für generische technische Symbole und optionale Erweiterungen ist **Lucide** eine sehr gute Ergänzung.
+
+
+## Aktueller Umsetzungsstand
+
+Für die aktuelle Solution werden **lokale, selbst definierte Vektor-Geometrien** direkt in `Resources/Styles/Icons.xaml` verwendet. Dadurch bleibt die Build-Kette einfach, es sind keine zusätzlichen Pakete nötig und die Oberfläche ist trotzdem visuell konsistent.
+
+Die spätere Anbindung an eine externe Open-Source-Icon-Sammlung bleibt möglich, ist aber für die aktuelle Version bewusst nicht zwingend.

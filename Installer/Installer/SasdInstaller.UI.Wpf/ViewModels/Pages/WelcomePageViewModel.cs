@@ -19,7 +19,7 @@ public sealed class WelcomePageViewModel : WizardPageViewModelBase
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("WelcomePage").Title, WizardState.Context);
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("WelcomePage").Body, WizardState.Context);
     public override string StepTitle => "Willkommen";
-    public override string StepGlyph => "\uE80F";
+    public override string StepGlyph => "Welcome";
     public override string StepCaption => "Überblick und Einstieg";
     public override bool CanGoBack => false;
 

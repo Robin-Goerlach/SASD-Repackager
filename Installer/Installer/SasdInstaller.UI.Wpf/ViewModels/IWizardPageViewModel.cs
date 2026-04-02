@@ -23,7 +23,7 @@ public interface IWizardPageViewModel
     string StepTitle { get; }
 
     /// <summary>
-    /// Segoe-MDL2-Glyph für die Sidebar.
+    /// Symbolischer Icon-Schlüssel für die Sidebar und Seitenelemente.
     /// </summary>
     string StepGlyph { get; }
 

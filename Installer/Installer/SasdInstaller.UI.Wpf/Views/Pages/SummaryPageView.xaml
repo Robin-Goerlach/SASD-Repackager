@@ -4,35 +4,42 @@
     <StackPanel>
         <Border Style="{StaticResource CardBorderStyle}">
             <StackPanel>
-                <TextBlock Text="Bereit zur Installation" Style="{StaticResource SectionTitleTextBlock}" />
-                <TextBlock Text="Prüfen Sie die ausgewählten Einstellungen. Erst nach diesem Schritt würde die eigentliche Installation beginnen."
-                           Style="{StaticResource PageDescriptionTextBlock}"
-                           Margin="0,10,0,18" />
+                <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                    <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
+                        <Path Data="{StaticResource Icon.Summary}" Style="{StaticResource SectionIconPathStyle}" />
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="Bereit zur Installation" Style="{StaticResource SectionTitleTextBlock}" />
+                        <TextBlock Text="Prüfen Sie die ausgewählten Einstellungen. Erst nach diesem Schritt würde die eigentliche Installation beginnen."
+                                   Style="{StaticResource PageDescriptionTextBlock}"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+                </DockPanel>
 
                 <UniformGrid Columns="2" Margin="0,0,0,0">
                     <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="0,0,10,10">
                         <StackPanel>
-                            <TextBlock Text="Produkt" Style="{StaticResource LabelTextBlock}" />
+                            <DockPanel LastChildFill="False"><Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,8,0"><Path Data="{StaticResource Icon.Package}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" /></Border><TextBlock Text="Produkt" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" /></DockPanel>
                             <TextBlock Text="{Binding ProductName}" Margin="0,8,0,0" Foreground="{StaticResource Brush.TextPrimary}" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding ProductVersion}" Margin="0,4,0,0" Foreground="{StaticResource Brush.TextSecondary}" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="10,0,0,10">
                         <StackPanel>
-                            <TextBlock Text="Installationsart" Style="{StaticResource LabelTextBlock}" />
+                            <DockPanel LastChildFill="False"><Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,8,0"><Path Data="{StaticResource Icon.InstallMode}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" /></Border><TextBlock Text="Installationsart" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" /></DockPanel>
                             <TextBlock Text="{Binding InstallModeText}" Margin="0,8,0,0" Foreground="{StaticResource Brush.TextPrimary}" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding InstallScopeText}" Margin="0,4,0,0" Foreground="{StaticResource Brush.TextSecondary}" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="0,10,10,0">
                         <StackPanel>
-                            <TextBlock Text="Zielpfad" Style="{StaticResource LabelTextBlock}" />
+                            <DockPanel LastChildFill="False"><Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,8,0"><Path Data="{StaticResource Icon.Path}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" /></Border><TextBlock Text="Zielpfad" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" /></DockPanel>
                             <TextBlock Text="{Binding InstallDirectory}" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextPrimary}" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource InfoBannerBorderStyle}" Margin="10,10,0,0">
                         <StackPanel>
-                            <TextBlock Text="Protokollierung" Style="{StaticResource LabelTextBlock}" />
+                            <DockPanel LastChildFill="False"><Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,8,0"><Path Data="{StaticResource Icon.Documentation}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" /></Border><TextBlock Text="Protokollierung" Style="{StaticResource LabelTextBlock}" VerticalAlignment="Center" /></DockPanel>
                             <TextBlock Text="{Binding LoggingSummary}" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextPrimary}" />
                         </StackPanel>
                     </Border>
@@ -46,7 +53,9 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource Brush.Petrol}" FontSize="16" Margin="0,0,10,0" />
+                <Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,10,0">
+                    <Path Data="{StaticResource Icon.Components}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" />
+                </Border>
                 <StackPanel Grid.Column="1">
                     <TextBlock Text="Vorgesehener Installationsumfang" Style="{StaticResource LabelTextBlock}" />
                     <TextBlock Text="{Binding ComponentsSummary}" Style="{StaticResource PageDescriptionTextBlock}" Margin="0,8,0,0" />

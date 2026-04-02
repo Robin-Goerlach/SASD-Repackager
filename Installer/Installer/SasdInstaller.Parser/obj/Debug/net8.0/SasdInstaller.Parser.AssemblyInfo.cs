@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SasdInstaller.Parser")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+604772e594b44c63edd2b3b6ad364c53544933fa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3035c68e5e43655ba763da7dbd64563734b5c29f")]
 [assembly: System.Reflection.AssemblyProductAttribute("SasdInstaller.Parser")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SasdInstaller.Parser")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -20,7 +20,7 @@ public sealed class PathPageViewModel : WizardPageViewModelBase
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("PathPage").Title, WizardState.Context);
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("PathPage").Body, WizardState.Context);
     public override string StepTitle => "Zielpfad";
-    public override string StepGlyph => "\uE838";
+    public override string StepGlyph => "Path";
     public override string StepCaption => "Installationsverzeichnis prüfen";
 
     public string InstallDirectory

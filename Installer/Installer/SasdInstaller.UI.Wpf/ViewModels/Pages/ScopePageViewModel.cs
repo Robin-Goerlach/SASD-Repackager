@@ -22,7 +22,7 @@ public sealed class ScopePageViewModel : WizardPageViewModelBase
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("ScopePage").Title, WizardState.Context);
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("ScopePage").Body, WizardState.Context);
     public override string StepTitle => "Zielgruppe";
-    public override string StepGlyph => "\uE77B";
+    public override string StepGlyph => "Scope";
     public override string StepCaption => "Benutzerkontext und Rechte";
 
     public InstallScope SelectedScope

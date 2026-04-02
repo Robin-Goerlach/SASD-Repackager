@@ -14,7 +14,7 @@ public sealed class ComponentsPageViewModel : WizardPageViewModelBase
     public override string Title => "Komponenten auswählen";
     public override string Description => "Wählen Sie die Bestandteile der Installation. Die Voreinstellungen bilden ein typisches Enterprise-Setup mit Dokumentation und Verknüpfungen ab.";
     public override string StepTitle => "Komponenten";
-    public override string StepGlyph => "\uE8A5";
+    public override string StepGlyph => "Components";
     public override string StepCaption => "Umfang und Verknüpfungen";
 
     public bool InstallMainProgram { get; set; } = true;

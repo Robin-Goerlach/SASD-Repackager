@@ -13,17 +13,21 @@ public sealed class WizardStepItemViewModel : ViewModelBase
     /// <summary>
     /// Erstellt einen neuen Schritt für die Navigationsleiste.
     /// </summary>
-    public WizardStepItemViewModel(int order, string title, string glyph, string caption)
+    public WizardStepItemViewModel(int order, string title, string iconKey, string caption)
     {
         Order = order;
         Title = title;
-        Glyph = glyph;
+        Glyph = iconKey;
         Caption = caption;
     }
 
     public int Order { get; }
     public string Title { get; }
     public string Caption { get; }
+
+    /// <summary>
+    /// Symbolischer Schlüssel des lokalen Vektor-Icons.
+    /// </summary>
     public string Glyph { get; }
 
     public bool IsCurrent

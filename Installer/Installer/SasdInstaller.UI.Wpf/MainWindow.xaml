@@ -26,7 +26,7 @@
 
                 <StackPanel>
                     <Border Width="58" Height="58" CornerRadius="16" Background="#2B526F" Margin="0,0,0,18">
-                        <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Path Data="{StaticResource Icon.App}" Style="{StaticResource SidebarIconPathStyle}" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <TextBlock Text="{Binding ProductName}" Style="{StaticResource SidebarTitleTextBlock}" />
                     <TextBlock Text="{Binding ProductVersion, StringFormat=Version {0}}" Style="{StaticResource SidebarBodyTextBlock}" Margin="0,6,0,0" />
@@ -54,7 +54,9 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" Margin="14,0,0,0">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" Foreground="#D3E2EE" FontSize="12" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <Border Style="{StaticResource SidebarIconChipBorderStyle}" Width="22" Height="22" CornerRadius="11" Background="#1C405B" BorderBrush="#3E6785" Margin="0,0,8,0">
+                                                <Path Data="{Binding Glyph, Converter={StaticResource IconKeyToGeometryConverter}}" Style="{StaticResource SidebarIconPathStyle}" Width="11" Height="11" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#D3E2EE" />
+                                            </Border>
                                             <TextBlock Text="{Binding Title}" Foreground="White" FontSize="13" FontWeight="SemiBold" />
                                         </StackPanel>
                                         <TextBlock Text="{Binding Caption}" Style="{StaticResource SidebarCaptionTextBlock}" Margin="0,6,0,0" />

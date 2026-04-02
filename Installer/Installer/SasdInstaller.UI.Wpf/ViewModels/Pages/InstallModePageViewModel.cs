@@ -20,7 +20,7 @@ public sealed class InstallModePageViewModel : WizardPageViewModelBase
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("InstallModePage").Title, WizardState.Context);
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("InstallModePage").Body, WizardState.Context);
     public override string StepTitle => "Installationsart";
-    public override string StepGlyph => "\uE713";
+    public override string StepGlyph => "InstallMode";
     public override string StepCaption => "Standard oder benutzerdefiniert";
 
     public InstallMode SelectedMode

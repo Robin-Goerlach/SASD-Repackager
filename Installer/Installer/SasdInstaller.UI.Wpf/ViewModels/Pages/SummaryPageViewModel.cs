@@ -20,7 +20,7 @@ public sealed class SummaryPageViewModel : WizardPageViewModelBase
     public override string Title => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("SummaryPage").Title, WizardState.Context);
     public override string Description => _variableResolver.ResolveString(WizardState.Definition.Texts.Get("SummaryPage").Body, WizardState.Context);
     public override string StepTitle => "Zusammenfassung";
-    public override string StepGlyph => "\uE9D2";
+    public override string StepGlyph => "Summary";
     public override string StepCaption => "Prüfen vor dem Start";
 
     public string ProductName => WizardState.Context.Product.Name;

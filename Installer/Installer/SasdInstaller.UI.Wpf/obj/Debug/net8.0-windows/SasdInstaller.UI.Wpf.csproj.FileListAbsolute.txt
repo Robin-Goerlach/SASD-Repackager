@@ -47,3 +47,14 @@ C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\In
 C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\SasdInstaller.UI.Wpf.pdb
 C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\SasdInstaller.UI.Wpf.genruntimeconfig.cache
 C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\ref\SasdInstaller.UI.Wpf.dll
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Resources\Styles\Colors.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Resources\Styles\Controls.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Resources\Styles\Icons.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Resources\Styles\Layout.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Resources\Styles\Typography.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\ComponentsPageView.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\FinishPageView.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\ProgressPageView.baml
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\ComponentsPageView.g.cs
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\FinishPageView.g.cs
+C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\obj\Debug\net8.0-windows\Views\Pages\ProgressPageView.g.cs

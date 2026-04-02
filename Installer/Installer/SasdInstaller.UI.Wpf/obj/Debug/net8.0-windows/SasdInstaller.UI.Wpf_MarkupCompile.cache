@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Data\Users\Documents\Source\repositories\SASD\NT\SASD-Repackager\Installer\Installer\SasdInstaller.UI.Wpf\App.xaml
-6-1724835708
+142003555056
 
-23-1814803131
+311064540838
 203-282486230
-MainWindow.xaml;Views\Pages\InstallModePageView.xaml;Views\Pages\PathPageView.xaml;Views\Pages\ScopePageView.xaml;Views\Pages\SummaryPageView.xaml;Views\Pages\WelcomePageView.xaml;
+MainWindow.xaml;Resources\Styles\Colors.xaml;Resources\Styles\Controls.xaml;Resources\Styles\Icons.xaml;Resources\Styles\Layout.xaml;Resources\Styles\Typography.xaml;Views\Pages\ComponentsPageView.xaml;Views\Pages\FinishPageView.xaml;Views\Pages\InstallModePageView.xaml;Views\Pages\PathPageView.xaml;Views\Pages\ProgressPageView.xaml;Views\Pages\ScopePageView.xaml;Views\Pages\SummaryPageView.xaml;Views\Pages\WelcomePageView.xaml;
 
 False
 

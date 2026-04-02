@@ -14,7 +14,7 @@ public sealed class FinishPageViewModel : WizardPageViewModelBase
     public override string Title => "Installation bereit abgeschlossen zu werden";
     public override string Description => "Die Oberfläche demonstriert jetzt Welcome, Auswahlseiten, Summary, Fortschritt und Abschluss im gleichen Gestaltungsstil. Als nächster Schritt wird die echte Installations-Engine angeschlossen.";
     public override string StepTitle => "Abschluss";
-    public override string StepGlyph => "\uE73E";
+    public override string StepGlyph => "Finish";
     public override string StepCaption => "Ergebnis und nächste Schritte";
     public override bool CanGoBack => false;
     public string ResultTitle => "UI-/UX-Konzept erfolgreich integriert";

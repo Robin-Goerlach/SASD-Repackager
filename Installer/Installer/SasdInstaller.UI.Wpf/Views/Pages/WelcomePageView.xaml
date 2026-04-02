@@ -10,10 +10,19 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="Produktüberblick" Style="{StaticResource SectionTitleTextBlock}" />
+                    <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                        <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">
+                            <Path Data="{StaticResource Icon.Welcome}" Style="{StaticResource SectionIconPathStyle}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Produktüberblick" Style="{StaticResource SectionTitleTextBlock}" />
+                            <TextBlock Text="Ein ruhiger Einstieg mit den wichtigsten Informationen zur Installation." Style="{StaticResource PageDescriptionTextBlock}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
                     <TextBlock Text="Dieses Setup bereitet die Anwendung in wenigen, klar geführten Schritten vor. Die Oberfläche ist bewusst ruhig gehalten und konzentriert sich auf die wirklich relevanten Entscheidungen."
                                Style="{StaticResource PageDescriptionTextBlock}"
-                               Margin="0,12,0,0" />
+                               Margin="0,0,0,0" />
 
                     <Grid Margin="0,18,0,0">
                         <Grid.ColumnDefinitions>
@@ -48,11 +57,9 @@
                                    Foreground="{StaticResource Brush.Petrol}"
                                    FontWeight="SemiBold"
                                    FontSize="12" />
-                        <TextBlock Text=""
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="42"
-                                   Foreground="{StaticResource Brush.Petrol}"
-                                   Margin="0,14,0,10" />
+                        <Border Style="{StaticResource SectionIconHostStyle}" Width="64" Height="64" CornerRadius="18" Margin="0,14,0,10">
+                            <Path Data="{StaticResource Icon.Package}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.6" />
+                        </Border>
                         <TextBlock Text="Empfohlen für einen ruhigen, nachvollziehbaren Installationsablauf."
                                    Style="{StaticResource PageDescriptionTextBlock}" />
                     </StackPanel>
@@ -62,11 +69,9 @@
 
         <Border Style="{StaticResource InfoBannerBorderStyle}">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text=""
-                           FontFamily="Segoe MDL2 Assets"
-                           Foreground="{StaticResource Brush.Petrol}"
-                           FontSize="16"
-                           Margin="0,0,10,0" />
+                <Border Style="{StaticResource SectionIconHostStyle}" Width="28" Height="28" CornerRadius="8" Padding="6" Margin="0,0,10,0">
+                    <Path Data="{StaticResource Icon.Info}" Style="{StaticResource SectionIconPathStyle}" StrokeThickness="1.7" />
+                </Border>
                 <TextBlock Text="Vor dem Fortfahren sollten möglichst alle nicht benötigten Anwendungen geschlossen werden."
                            Style="{StaticResource PageDescriptionTextBlock}" />
             </StackPanel>

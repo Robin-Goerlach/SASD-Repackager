@@ -86,6 +86,21 @@
         <member name="M:SasdInstaller.UI.Wpf.Converters.EnumToBooleanConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
             <inheritdoc />
         </member>
+        <member name="T:SasdInstaller.UI.Wpf.Converters.IconKeyToGeometryConverter">
+            <summary>
+            Löst symbolische Icon-Schlüssel gegen lokal definierte Vektor-Geometrien auf.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.UI.Wpf.Converters.IconKeyToGeometryConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Versucht einen Geometry-Resource-Key wie "Icon.Welcome" aus der WPF-ResourceMap zu lesen.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.UI.Wpf.Converters.IconKeyToGeometryConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Wird nicht benötigt, da die Konvertierung nur in eine Richtung erfolgt.
+            </summary>
+        </member>
         <member name="T:SasdInstaller.UI.Wpf.MainWindow">
             <summary>
             Hauptfenster des Wizards.
@@ -106,11 +121,23 @@
         </member>
         <member name="T:SasdInstaller.UI.Wpf.Navigation.WizardNavigator">
             <summary>
-            Verwaltet die lineare Vor/Zurück-Navigation des Wizards.
+            Verwaltet die lineare Vor-/Zurück-Navigation des Wizards.
             </summary>
         </member>
         <member name="P:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.CurrentPage">
-            <summary>Aktuell sichtbare Seite.</summary>
+            <summary>
+            Aktuell sichtbare Seite.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.CurrentIndex">
+            <summary>
+            Aktueller 0-basierter Index.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.Pages">
+            <summary>
+            Finale Seitenliste des Wizards.
+            </summary>
         </member>
         <member name="M:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.Initialize(System.Collections.Generic.IEnumerable{SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel})">
             <summary>
@@ -118,10 +145,14 @@
             </summary>
         </member>
         <member name="M:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.MoveNext">
-            <summary>Wechselt zur nächsten Seite.</summary>
+            <summary>
+            Wechselt zur nächsten Seite.
+            </summary>
         </member>
         <member name="M:SasdInstaller.UI.Wpf.Navigation.WizardNavigator.MoveBack">
-            <summary>Wechselt zur vorherigen Seite.</summary>
+            <summary>
+            Wechselt zur vorherigen Seite.
+            </summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.Navigation.WizardState">
             <summary>
@@ -159,10 +190,29 @@
             </summary>
         </member>
         <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.Title">
-            <summary>Titel der Seite.</summary>
+            <summary>
+            Großer Seitentitel in der rechten Hauptfläche.
+            </summary>
         </member>
         <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.Description">
-            <summary>Beschreibung der Seite.</summary>
+            <summary>
+            Kurze Einordnung unterhalb des Seitentitels.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.StepTitle">
+            <summary>
+            Kurzer Titel in der Schrittleiste.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.StepGlyph">
+            <summary>
+            Symbolischer Icon-Schlüssel für die Sidebar und Seitenelemente.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.StepCaption">
+            <summary>
+            Optionaler kurzer Nebentext in der Schrittleiste.
+            </summary>
         </member>
         <member name="P:SasdInstaller.UI.Wpf.ViewModels.IWizardPageViewModel.CanGoNext">
             <summary>Ob Weiter erlaubt ist.</summary>
@@ -187,156 +237,60 @@
             Zentrales ViewModel des Hauptfensters.
             </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.CurrentPage">
-            <summary>Aktuell sichtbare Wizard-Seite.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.CanGoNext">
-            <summary>Ob Weiter aktuell erlaubt ist.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.CanGoBack">
-            <summary>Ob Zurück aktuell erlaubt ist.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.CanCancel">
-            <summary>Ob Abbrechen aktuell erlaubt ist.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.LoadCommand">
-            <summary>Initialisiert den Wizard nach dem Start.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.NextCommand">
-            <summary>Wechselt zur nächsten Seite.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.BackCommand">
-            <summary>Wechselt zur vorherigen Seite.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.CancelCommand">
-            <summary>Beendet die Anwendung.</summary>
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.MainWindowViewModel.#ctor(SasdInstaller.Core.Services.ISetupDefinitionLoader,SasdInstaller.Core.Services.ISetupContextFactory,SasdInstaller.Core.Services.IEnvironmentService,SasdInstaller.Core.Services.IVariableResolver)">
+        <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.ComponentsPageViewModel">
             <summary>
-            Erstellt das Haupt-ViewModel.
+            Seite zur Auswahl optionaler Komponenten im gleichen ruhigen Kartenstil.
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.FinishPageViewModel">
+            <summary>
+            Abschlussseite im gleichen Enterprise-Stil.
             </summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel">
             <summary>
-            ViewModel der Seite für Installationsart und Logging.
+            Seite zur Auswahl des Installationsmodus.
             </summary>
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState,SasdInstaller.Core.Services.IVariableResolver)">
-            <summary>
-            Erstellt die Seite.
-            </summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.Title">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.Description">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.SelectedMode">
-            <summary>Gewählte Installationsart.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.LogToFile">
-            <summary>Logdatei aktivieren.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.InstallModePageViewModel.VerboseLogging">
-            <summary>Ausführliche Meldungen aktivieren.</summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel">
             <summary>
-            ViewModel der Pfadseite.
+            Seite zur Auswahl des Zielverzeichnisses.
             </summary>
         </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState,SasdInstaller.Core.Services.IVariableResolver)">
+        <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.ProgressPageViewModel">
             <summary>
-            Erstellt die Seite.
+            Simulierte Fortschrittsseite für die UI-/UX-Version 1.1.
             </summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel.Title">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel.Description">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel.InstallDirectory">
-            <summary>Aktuelles Installationsverzeichnis.</summary>
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.PathPageViewModel.ValidateAsync">
-            <inheritdoc />
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.ScopePageViewModel">
             <summary>
-            ViewModel für den Installationskontext.
+            Seite zur Auswahl des Installationskontexts.
             </summary>
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.ScopePageViewModel.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState,SasdInstaller.Core.Services.IVariableResolver,SasdInstaller.Core.Services.IEnvironmentService)">
-            <summary>
-            Erstellt die Seite.
-            </summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.ScopePageViewModel.Title">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.ScopePageViewModel.Description">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.ScopePageViewModel.SelectedScope">
-            <summary>Aktueller Installationskontext.</summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel">
             <summary>
-            ViewModel der Zusammenfassungsseite.
+            Zusammenfassungsseite vor dem eigentlichen Installationsstart.
             </summary>
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState,SasdInstaller.Core.Services.IVariableResolver)">
-            <summary>
-            Erstellt die Seite.
-            </summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.Title">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.Description">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.ProductName">
-            <summary>Produktname.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.ProductVersion">
-            <summary>Produktversion.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.InstallModeText">
-            <summary>Lesbarer Text der Installationsart.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.InstallScopeText">
-            <summary>Lesbarer Text des Installationskontexts.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.InstallDirectory">
-            <summary>Aktueller Installationspfad.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.LogToFileText">
-            <summary>Lesbarer Text für Logdatei.</summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.SummaryPageViewModel.VerboseLoggingText">
-            <summary>Lesbarer Text für ausführliches Logging.</summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.Pages.WelcomePageViewModel">
             <summary>
-            ViewModel der Willkommensseite.
+            Erste Seite des Wizards mit Produktüberblick.
             </summary>
         </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Pages.WelcomePageViewModel.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState,SasdInstaller.Core.Services.IVariableResolver)">
+        <member name="T:SasdInstaller.UI.Wpf.ViewModels.Shell.WizardStepItemViewModel">
             <summary>
-            Erstellt die Seite.
+            Repräsentiert einen einzelnen Schritt in der linken Wizard-Seitenleiste.
             </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.WelcomePageViewModel.Title">
-            <inheritdoc />
+        <member name="M:SasdInstaller.UI.Wpf.ViewModels.Shell.WizardStepItemViewModel.#ctor(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Erstellt einen neuen Schritt für die Navigationsleiste.
+            </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.WelcomePageViewModel.Description">
-            <inheritdoc />
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Pages.WelcomePageViewModel.CanGoBack">
-            <inheritdoc />
+        <member name="P:SasdInstaller.UI.Wpf.ViewModels.Shell.WizardStepItemViewModel.Glyph">
+            <summary>
+            Symbolischer Schlüssel des lokalen Vektor-Icons.
+            </summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.ViewModelBase">
             <summary>
@@ -353,42 +307,44 @@
         </member>
         <member name="T:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase">
             <summary>
-            Basisklasse für Wizard-Seiten.
-            </summary>
-        </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.WizardState">
-            <summary>
-            Zugriff auf Definition und Context.
+            Gemeinsame Basisklasse für alle Wizard-Seiten.
             </summary>
         </member>
         <member name="M:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.#ctor(SasdInstaller.UI.Wpf.Navigation.WizardState)">
             <summary>
-            Erstellt die Seite mit gemeinsamem WizardState.
+            Initialisiert die Basisklasse mit dem gemeinsamen Wizard-Zustand.
             </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.Title">
-            <inheritdoc />
+        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.WizardState">
+            <summary>
+            Gemeinsamer Wizard-Zustand für alle Seiten.
+            </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.Description">
-            <inheritdoc />
+        <member name="T:SasdInstaller.UI.Wpf.Views.Pages.ComponentsPageView">
+            <summary>
+            Interaktionslose View für die Komponentenwahl.
+            </summary>
+            <summary>
+            ComponentsPageView
+            </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.CanGoNext">
-            <inheritdoc />
+        <member name="M:SasdInstaller.UI.Wpf.Views.Pages.ComponentsPageView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.CanGoBack">
-            <inheritdoc />
+        <member name="T:SasdInstaller.UI.Wpf.Views.Pages.FinishPageView">
+            <summary>
+            Abschluss-View des UI-Prototyps.
+            </summary>
+            <summary>
+            FinishPageView
+            </summary>
         </member>
-        <member name="P:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.CanCancel">
-            <inheritdoc />
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.OnEnterAsync">
-            <inheritdoc />
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.OnLeaveAsync">
-            <inheritdoc />
-        </member>
-        <member name="M:SasdInstaller.UI.Wpf.ViewModels.WizardPageViewModelBase.ValidateAsync">
-            <inheritdoc />
+        <member name="M:SasdInstaller.UI.Wpf.Views.Pages.FinishPageView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
         </member>
         <member name="T:SasdInstaller.UI.Wpf.Views.Pages.InstallModePageView">
             <summary>
@@ -422,6 +378,19 @@
             </summary>
         </member>
         <member name="M:SasdInstaller.UI.Wpf.Views.Pages.PathPageView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:SasdInstaller.UI.Wpf.Views.Pages.ProgressPageView">
+            <summary>
+            View für die Fortschrittsdarstellung.
+            </summary>
+            <summary>
+            ProgressPageView
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.UI.Wpf.Views.Pages.ProgressPageView.InitializeComponent">
             <summary>
             InitializeComponent
             </summary>
