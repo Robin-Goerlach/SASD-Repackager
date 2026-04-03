@@ -1,3 +1,4 @@
+using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using SasdInstaller.Core.Services;
 using SasdInstaller.Execution.Context;
@@ -18,7 +19,10 @@ public partial class App : Application
 {
     private ServiceProvider? _serviceProvider;
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Baut den Dependency-Injection-Container auf und startet danach das Hauptfenster.
+    /// </summary>
+    /// <param name="e">Von WPF gelieferte Startargumente der Anwendung.</param>
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -40,6 +44,7 @@ public partial class App : Application
         services.AddSingleton<MainWindowViewModel>();
         services.AddSingleton<MainWindow>();
 
+        // Container erzeugen und das Hauptfenster anzeigen.
         _serviceProvider = services.BuildServiceProvider();
         var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
         mainWindow.DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>();

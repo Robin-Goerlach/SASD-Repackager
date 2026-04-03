@@ -2,6 +2,11 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
+        <!--
+            Bewusst keine Enum-ConverterParameter und kein x:Static.
+            Die Auswahl wird robust über bool-Properties im ViewModel gesteuert,
+            damit die XAML-Kompilierung nicht an einer Enum-Auflösung scheitert.
+        -->
         <ToggleButton IsChecked="{Binding IsPerUser}" Style="{StaticResource SelectionCardToggleButton}">
             <DockPanel LastChildFill="True">
                 <Border Style="{StaticResource SectionIconHostStyle}" Margin="0,0,14,0">

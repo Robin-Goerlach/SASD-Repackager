@@ -20,25 +20,37 @@ public sealed class InstallModePageViewModel : WizardPageViewModelBase
     public override string StepGlyph => "InstallMode";
     public override string StepCaption => LocalizationService.CurrentCultureName.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Standard oder benutzerdefiniert" : "Standard or custom";
 
+    /// <summary>
+    /// True, wenn die empfohlene Standardinstallation aktiv ist.
+    /// </summary>
     public bool IsStandardMode
     {
         get => WizardState.Context.Install.Mode == InstallMode.Standard;
         set
         {
+            // ToggleButtons liefern beim Umklicken zunächst false und dann true.
+            // Wir reagieren deshalb nur auf den tatsächlichen Aktivierungsfall.
             if (!value)
                 return;
+
+            // Der gemeinsame Wizard-Kontext speichert die Entscheidung zentral.
             WizardState.Context.Install.Mode = InstallMode.Standard;
             RaisePropertyChanged(nameof(IsStandardMode), nameof(IsCustomMode));
         }
     }
 
+    /// <summary>
+    /// True, wenn die benutzerdefinierte Installation aktiv ist.
+    /// </summary>
     public bool IsCustomMode
     {
         get => WizardState.Context.Install.Mode == InstallMode.Custom;
         set
         {
+            // Nur der echte Aktivierungsfall soll den Modus umstellen.
             if (!value)
                 return;
+
             WizardState.Context.Install.Mode = InstallMode.Custom;
             RaisePropertyChanged(nameof(IsStandardMode), nameof(IsCustomMode));
         }

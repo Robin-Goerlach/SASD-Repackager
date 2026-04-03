@@ -1,12 +1,41 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Data\\Users\\Documents\\Source\\repositories\\SASD\\NT\\SASD-Repackager\\Installer\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{44444444-4444-4444-4444-444444444444}|Installer\\SasdInstaller.UI.Wpf\\SasdInstaller.UI.Wpf.csproj|c:\\data\\users\\documents\\source\\repositories\\sasd\\nt\\sasd-repackager\\installer\\installer\\sasdinstaller.ui.wpf\\viewmodels\\pages\\summarypageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44444444-4444-4444-4444-444444444444}|Installer\\SasdInstaller.UI.Wpf\\SasdInstaller.UI.Wpf.csproj|solutionrelative:installer\\sasdinstaller.ui.wpf\\viewmodels\\pages\\summarypageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SummaryPageViewModel.cs",
+              "DocumentMoniker": "C:\\Data\\Users\\Documents\\Source\\repositories\\SASD\\NT\\SASD-Repackager\\Installer\\Installer\\SasdInstaller.UI.Wpf\\ViewModels\\Pages\\SummaryPageViewModel.cs",
+              "RelativeDocumentMoniker": "Installer\\SasdInstaller.UI.Wpf\\ViewModels\\Pages\\SummaryPageViewModel.cs",
+              "ToolTip": "C:\\Data\\Users\\Documents\\Source\\repositories\\SASD\\NT\\SASD-Repackager\\Installer\\Installer\\SasdInstaller.UI.Wpf\\ViewModels\\Pages\\SummaryPageViewModel.cs",
+              "RelativeToolTip": "Installer\\SasdInstaller.UI.Wpf\\ViewModels\\Pages\\SummaryPageViewModel.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAD4vx0AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T16:32:12.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,7 @@
     <members>
         <member name="T:SasdInstaller.Execution.Context.SetupContextFactory">
             <summary>
-            Erzeugt den initialen Laufzeitkontext aus der geladenen Definition.
+            Erzeugt den ersten konsistenten Laufzeitkontext aus der statischen Setup-Definition.
             </summary>
         </member>
         <member name="M:SasdInstaller.Execution.Context.SetupContextFactory.CreateDefaultContext(SasdInstaller.Core.Definitions.SetupDefinition)">
@@ -14,7 +14,7 @@
         </member>
         <member name="T:SasdInstaller.Execution.Variables.DefaultVariableResolver">
             <summary>
-            Ersetzt einfache Platzhalter auf Basis des aktuellen SetupContext.
+            Ersetzt einfache Platzhalter auf Basis des aktuellen <see cref="T:SasdInstaller.Core.Runtime.SetupContext"/>.
             </summary>
         </member>
         <member name="M:SasdInstaller.Execution.Variables.DefaultVariableResolver.ResolveString(System.String,SasdInstaller.Core.Runtime.SetupContext)">

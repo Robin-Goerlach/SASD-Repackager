@@ -38,23 +38,53 @@
         </member>
         <member name="T:SasdInstaller.Core.Definitions.ComponentDefinition">
             <summary>
-            Beschreibt eine später auswählbare Installationskomponente.
+            Beschreibt eine auswählbare Installationskomponente.
             </summary>
         </member>
         <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Id">
-            <summary>Technische ID der Komponente.</summary>
+            <summary>
+            Technische, stabile ID der Komponente.
+            </summary>
         </member>
         <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.DisplayText">
-            <summary>Benutzerfreundliche Bezeichnung.</summary>
+            <summary>
+            Anzeigename der Komponente.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Description">
+            <summary>
+            Optionale Kurzbeschreibung für die UI.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.GroupName">
+            <summary>
+            Logische Gruppe, z. B. Application, Documentation oder Shortcuts.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.SizeInMb">
+            <summary>
+            Geschätzter Speicherbedarf in Megabyte.
+            </summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.IconKey">
+            <summary>
+            Symbolischer Icon-Schlüssel für die UI.
+            </summary>
         </member>
         <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Visible">
-            <summary>Ob die Komponente in der UI sichtbar ist.</summary>
+            <summary>
+            Gibt an, ob die Komponente in der UI sichtbar ist.
+            </summary>
         </member>
         <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.SelectedByDefault">
-            <summary>Ob die Komponente standardmäßig gewählt ist.</summary>
+            <summary>
+            Gibt an, ob die Komponente standardmäßig ausgewählt ist.
+            </summary>
         </member>
         <member name="P:SasdInstaller.Core.Definitions.ComponentDefinition.Required">
-            <summary>Ob die Komponente zwingend installiert werden muss.</summary>
+            <summary>
+            Gibt an, ob die Komponente zwingend installiert werden muss.
+            </summary>
         </member>
         <member name="T:SasdInstaller.Core.Definitions.DatabaseDefinition">
             <summary>
@@ -365,17 +395,22 @@
         </member>
         <member name="T:SasdInstaller.Core.Definitions.TextCatalog">
             <summary>
-            Verwaltet Seitentexte per Schlüssel.
+            Verwaltet kulturabhängige Seitentexte mit einfachem Fallback.
             </summary>
         </member>
-        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Add(System.String,SasdInstaller.Core.Definitions.PageText)">
+        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Add(System.String,System.String,SasdInstaller.Core.Definitions.PageText)">
             <summary>
-            Fügt einen Seitentext hinzu oder ersetzt ihn.
+            Fügt einen Seitentext für eine bestimmte Kultur hinzu oder ersetzt ihn.
             </summary>
         </member>
-        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Get(System.String)">
+        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.Get(System.String,System.String)">
             <summary>
-            Liefert einen Text oder einen leeren Standardwert.
+            Liefert den bestpassenden Text für eine Seite und Kultur.
+            </summary>
+        </member>
+        <member name="M:SasdInstaller.Core.Definitions.TextCatalog.GetAvailableCultures">
+            <summary>
+            Liefert alle Sprachen, für die mindestens ein Text hinterlegt ist.
             </summary>
         </member>
         <member name="T:SasdInstaller.Core.Enums.DatabaseEngine">
@@ -610,6 +645,9 @@
         </member>
         <member name="P:SasdInstaller.Core.Runtime.SetupContext.CurrentUserName">
             <summary>Name des aktuellen Benutzers.</summary>
+        </member>
+        <member name="P:SasdInstaller.Core.Runtime.SetupContext.PreferredCulture">
+            <summary>Bevorzugte UI-Kultur wie de-DE oder en-US.</summary>
         </member>
         <member name="T:SasdInstaller.Core.Runtime.ShortcutRuntimeOptions">
             <summary>

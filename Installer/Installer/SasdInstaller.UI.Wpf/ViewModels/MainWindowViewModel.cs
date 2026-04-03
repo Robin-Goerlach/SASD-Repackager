@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Windows;
 using SasdInstaller.Core.Enums;
 using SasdInstaller.Core.Services;
@@ -127,7 +128,9 @@ public sealed class MainWindowViewModel : ViewModelBase
 
     private async Task LoadAsync()
     {
-        var definition = await _definitionLoader.LoadAsync("setup.ini");
+        // setup.ini aus dem Ausgabeverzeichnis laden, damit Starten aus Visual Studio und aus dem Explorer gleich funktioniert.
+        var setupPath = Path.Combine(AppContext.BaseDirectory, "setup.ini");
+        var definition = await _definitionLoader.LoadAsync(setupPath);
         var context = _contextFactory.CreateDefaultContext(definition);
         context.IsAdmin = _environmentService.IsCurrentProcessElevated();
         context.CurrentUserName = _environmentService.GetCurrentUserName();

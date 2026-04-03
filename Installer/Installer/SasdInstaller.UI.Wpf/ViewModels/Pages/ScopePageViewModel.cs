@@ -24,27 +24,41 @@ public sealed class ScopePageViewModel : WizardPageViewModelBase
     public override string StepGlyph => "Scope";
     public override string StepCaption => LocalizationService.CurrentCultureName.StartsWith("de", StringComparison.OrdinalIgnoreCase) ? "Benutzerkontext und Rechte" : "Context and permissions";
 
+    /// <summary>
+    /// True, wenn die Installation nur für den aktuellen Benutzer erfolgen soll.
+    /// </summary>
     public bool IsPerUser
     {
         get => WizardState.Context.Install.Scope == InstallScope.PerUser;
         set
         {
+            // Auch hier reagieren wir nur auf die tatsächliche Auswahl.
             if (!value)
                 return;
+
             WizardState.Context.Install.Scope = InstallScope.PerUser;
+
+            // Der empfohlene Zielpfad wird an den Scope angepasst.
             WizardState.Context.Install.InstallDirectory = _environmentService.ExpandEnvironmentVariables(WizardState.Definition.Paths.DefaultPerUser);
             RaisePropertyChanged(nameof(IsPerUser), nameof(IsPerMachine), nameof(RecommendedPathHint));
         }
     }
 
+    /// <summary>
+    /// True, wenn die Installation für alle Benutzer erfolgen soll.
+    /// </summary>
     public bool IsPerMachine
     {
         get => WizardState.Context.Install.Scope == InstallScope.PerMachine;
         set
         {
+            // Auch hier nur den Aktivierungsfall berücksichtigen.
             if (!value)
                 return;
+
             WizardState.Context.Install.Scope = InstallScope.PerMachine;
+
+            // Für den Maschinenkontext wird der systemweite Standardpfad vorgeschlagen.
             WizardState.Context.Install.InstallDirectory = _environmentService.ExpandEnvironmentVariables(WizardState.Definition.Paths.DefaultPerMachine);
             RaisePropertyChanged(nameof(IsPerUser), nameof(IsPerMachine), nameof(RecommendedPathHint));
         }
